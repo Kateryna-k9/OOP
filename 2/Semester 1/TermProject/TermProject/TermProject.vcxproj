@@ -142,6 +142,7 @@
     <ClCompile Include="Employee.cpp" />
     <ClCompile Include="Expert.cpp" />
     <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="PersonnelSystem.cpp" />
     <ClCompile Include="Team.cpp" />
     <ClCompile Include="TermProject.cpp" />
   </ItemGroup>
@@ -149,6 +150,7 @@
     <ClInclude Include="Employee.h" />
     <ClInclude Include="Expert.h" />
     <ClInclude Include="Manager.h" />
+    <ClInclude Include="PersonnelSystem.h" />
     <ClInclude Include="Team.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -1,48 +1,62 @@
 
 #include <iostream>
-#include "Expert.h"
+#include <stdexcept>
+#include "PersonnelSystem.h"
 
 using namespace std;
 
 int main()
 {
-    Expert expert1("Development", "Website",
+    PersonnelSystem system;
+
+    Employee emp("Development", "Website",
         "Ivanenko", "Petrenko Petro",
-        "Programming", "Consulting");
+        "Programmer", 25000);
 
-    cout << "=== OUTPUT OPERATOR << ===" << endl;
+    Manager manager("Development", "Website",
+        "Ivanenko", "Kovalenko Anna",
+        "Personnel Management", "Active");
 
-    cout << expert1;
+    Expert expert("Testing", "Mobile App",
+        "Shevchenko", "Bondarenko Ivan",
+        "Databases", "Data Analysis");
 
-    cout << "\n=== INPUT OPERATOR >> ===" << endl;
+    system.add(emp);
+    system.add(manager);
+    system.add(expert);
 
-    Expert expert2;
+    cout << "=== PERSONNEL SYSTEM ===" << endl;
+    cout << "Total records: " << system.getCount() << endl;
 
-    cout << "Enter the following data, one per line:" << endl;
-    cout << "1. Team name" << endl;
-    cout << "2. Project" << endl;
-    cout << "3. Leader" << endl;
-    cout << "4. Full name" << endl;
-    cout << "5. Specialization" << endl;
-    cout << "6. Functions" << endl;
+    cout << "\n=== OPERATOR [] ===" << endl;
 
-    cout << "\nEnter data:" << endl;
-
-    if (cin >> expert2)
+    for (int i = 0; i < system.getCount(); i++)
     {
-        cout << "\n=== NEW EXPERT ===" << endl;
-        cout << expert2;
-
-        cout << "\n=== CHECK SPECIALIZATION ===" << endl;
-
-        if (expert2.hasSpecialization("Databases"))
-            cout << "Expert with Databases found!" << endl;
-        else
-            cout << "Expert not found!" << endl;
+        cout << "\nRecord " << i + 1 << ":" << endl;
+        system[i].showInfo();
     }
-    else
+
+    cout << "\n=== CHANGE RECORD ===" << endl;
+
+    system[0].setProject("CRM Project");
+
+    cout << "Updated record:" << endl;
+    system[0].showInfo();
+
+    cout << "\n=== CONST OPERATOR [] ===" << endl;
+
+    const PersonnelSystem& constSystem = system;
+    constSystem[1].showInfo();
+
+    cout << "\n=== INVALID INDEX ===" << endl;
+
+    try
     {
-        cout << "Invalid input!" << endl;
+        system[5].showInfo();
+    }
+    catch (const out_of_range& error)
+    {
+        cout << "Error: " << error.what() << endl;
     }
 
     return 0;
