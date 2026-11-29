@@ -44,5 +44,6 @@ public:
     const char* getProject() const;
     const char* getLeader() const;
 
-    virtual void showInfo() const;
+    virtual void showInfo() const = 0;
+
 };

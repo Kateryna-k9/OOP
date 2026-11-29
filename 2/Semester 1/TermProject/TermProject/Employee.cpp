@@ -1,6 +1,7 @@
 
 #include "Employee.h"
 
+
 Employee::Employee() : Team()
 {
     setEntityType("Employee");
@@ -26,10 +27,10 @@ Employee::Employee(const Employee& ob) : Team(ob)
     salary = ob.salary;
 }
 
+
 Employee::~Employee()
 {
 }
-
 
 void Employee::setFullName(const char* fullName)
 {

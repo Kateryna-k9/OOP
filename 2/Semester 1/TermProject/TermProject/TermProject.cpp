@@ -1,6 +1,5 @@
 
 #include <iostream>
-#include <stdexcept>
 #include "PersonnelSystem.h"
 
 using namespace std;
@@ -25,38 +24,19 @@ int main()
     system.add(manager);
     system.add(expert);
 
-    cout << "=== PERSONNEL SYSTEM ===" << endl;
-    cout << "Total records: " << system.getCount() << endl;
+    cout << "=== ABSTRACT CLASS AND POLYMORPHISM ===" << endl;
 
-    cout << "\n=== OPERATOR [] ===" << endl;
+    // Team team; // ERROR: Team is abstract
+
+    cout << "Total records: " << system.getCount() << endl;
 
     for (int i = 0; i < system.getCount(); i++)
     {
-        cout << "\nRecord " << i + 1 << ":" << endl;
-        system[i].showInfo();
-    }
+        cout << "\n=== RECORD " << i + 1 << " ===" << endl;
 
-    cout << "\n=== CHANGE RECORD ===" << endl;
+        Team* person = system.getRecord(i);
 
-    system[0].setProject("CRM Project");
-
-    cout << "Updated record:" << endl;
-    system[0].showInfo();
-
-    cout << "\n=== CONST OPERATOR [] ===" << endl;
-
-    const PersonnelSystem& constSystem = system;
-    constSystem[1].showInfo();
-
-    cout << "\n=== INVALID INDEX ===" << endl;
-
-    try
-    {
-        system[5].showInfo();
-    }
-    catch (const out_of_range& error)
-    {
-        cout << "Error: " << error.what() << endl;
+        person->showInfo();
     }
 
     return 0;

@@ -17,7 +17,6 @@ void Team::copyText(char* destination, const char* source, int maxSize)
     *(destination + i) = '\0';
 }
 
-
 Team::Team()
 {
     setName("");
@@ -25,7 +24,6 @@ Team::Team()
     setProject("");
     setLeader("");
 }
-
 
 Team::Team(const char* name, const char* entityType,
     const char* project, const char* leader)
@@ -36,7 +34,6 @@ Team::Team(const char* name, const char* entityType,
     setLeader(leader);
 }
 
-
 Team::Team(const Team& ob)
 {
     setName(ob.name);
@@ -44,7 +41,6 @@ Team::Team(const Team& ob)
     setProject(ob.project);
     setLeader(ob.leader);
 }
-
 
 Team::~Team()
 {
