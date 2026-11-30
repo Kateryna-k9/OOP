@@ -1,18 +1,45 @@
-#pragma once
+#include "NUMBER.h"
 
-#include <iostream>
-using namespace std;
+NUMBER::NUMBER() {
+    *number = '\0';
+}
 
-class NUMBER {
-private:
-    char number[20];
+NUMBER::NUMBER(const char* str) {
+    setNumber(str);
+}
 
-public:
-    NUMBER();
-    NUMBER(const char* str);
+void NUMBER::setNumber(const char* str) {
+    if (str == nullptr || *str == '\0')
+        throw "Phone number cannot be empty!";
 
-    void setNumber(const char* str);
-    const char* getNumber() const;
+    int length = 0;
 
-    void get() const;
-};
+    while (*(str + length) != '\0')
+        length++;
+
+    if (length >= 20)
+        throw "Phone number is too long!";
+
+    for (int i = 0; i < length; i++) {
+        if (i == 0 && *(str + i) == '+')
+            continue;
+
+        if (*(str + i) < '0' || *(str + i) > '9')
+            throw "Invalid phone number!";
+    }
+
+    if (length == 1 && *str == '+')
+        throw "Invalid phone number!";
+
+    for (int i = 0; i <= length; i++) {
+        *(number + i) = *(str + i);
+    }
+}
+
+const char* NUMBER::getNumber() const {
+    return number;
+}
+
+void NUMBER::get() const {
+    cout << number;
+}
