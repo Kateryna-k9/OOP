@@ -1,6 +1,9 @@
 #pragma once
 
 #include <iostream>
+#include <map>
+#include "NUMBER.h"
+
 using namespace std;
 
 class NAME {
@@ -18,3 +21,22 @@ public:
 
     bool operator<(const NAME& ob) const;
 };
+
+void createFile();
+
+void loadData(map<NAME, NUMBER>& contacts);
+
+void saveData(const map<NAME, NUMBER>& contacts);
+
+void showContacts(const map<NAME, NUMBER>& contacts);
+
+void searchContact(const map<NAME, NUMBER>& contacts,
+    const char* name);
+
+void showByLetter(const map<NAME, NUMBER>& contacts,
+    const char letter);
+
+void deleteByLetter(map<NAME, NUMBER>& contacts,
+    const char letter);
+
+void showMenu();
