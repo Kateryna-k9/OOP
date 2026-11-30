@@ -139,10 +139,12 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Containers.cpp" />
     <ClCompile Include="Lab 5.2.cpp" />
     <ClCompile Include="Name.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Containers.h" />
     <ClInclude Include="Name.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
