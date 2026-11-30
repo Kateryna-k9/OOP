@@ -250,3 +250,19 @@ void Containers::addStudent(const char* name, const int grade) {
 int Containers::countStudents() const {
     return students.size();
 }
+
+void showMenu() {
+    cout << "\n========== LAB 5.2 | VARIANT 7 ==========" << endl;
+    cout << "1. Show vector" << endl;
+    cout << "2. Sort vector" << endl;
+    cout << "3. Show lists" << endl;
+    cout << "4. Merge lists" << endl;
+    cout << "5. Show students" << endl;
+    cout << "6. Add student" << endl;
+    cout << "7. Count students" << endl;
+    cout << "8. Save data to file" << endl;
+    cout << "9. Reload data from file" << endl;
+    cout << "0. Exit" << endl;
+    cout << "========================================" << endl;
+    cout << "Enter your choice: ";
+}
