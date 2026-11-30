@@ -219,3 +219,34 @@ void Containers::mergeLists() {
     list1.merge(list2);
 }
 
+void Containers::showStudents() const {
+    if (students.empty()) {
+        cout << "No students!" << endl;
+        return;
+    }
+
+    cout << "Name\tGrade" << endl;
+    cout << "--------------------" << endl;
+
+    for (map<Name, int>::const_iterator it = students.begin();
+        it != students.end(); it++) {
+        cout << it->first.getName() << "\t"
+            << it->second << endl;
+    }
+}
+
+void Containers::addStudent(const char* name, const int grade) {
+    if (grade < 0 || grade > 100)
+        throw "Grade must be between 0 and 100!";
+
+    Name ob(name);
+
+    if (students.find(ob) != students.end())
+        throw "Student already exists!";
+
+    students.insert(make_pair(ob, grade));
+}
+
+int Containers::countStudents() const {
+    return students.size();
+}
