@@ -141,9 +141,11 @@
   <ItemGroup>
     <ClCompile Include="Lab 5A.cpp" />
     <ClCompile Include="NameA.cpp" />
+    <ClCompile Include="Number.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NameA.h" />
+    <ClInclude Include="Number.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
