@@ -1,12 +1,13 @@
 
 #include "Manager.h"
+#include <stdexcept>
 
 Manager::Manager() : Team()
 {
     setEntityType("Manager");
     setFullName("");
     setSkills("");
-    setWorkStatus("");
+    *workStatus = '\0';
 }
 
 Manager::Manager(const char* name, const char* project,
@@ -23,7 +24,7 @@ Manager::Manager(const Manager& ob) : Team(ob)
 {
     setFullName(ob.fullName);
     setSkills(ob.skills);
-    setWorkStatus(ob.workStatus);
+    copyText(workStatus, ob.workStatus, 30);
 }
 
 Manager::~Manager()
@@ -40,10 +41,19 @@ void Manager::setSkills(const char* skills)
     copyText(this->skills, skills, 150);
 }
 
-void Manager::setWorkStatus(const char* workStatus)
+
+void Manager::setWorkStatus(const char* status)
 {
-    copyText(this->workStatus, workStatus, 30);
+    if (!sameText(status, "Active") &&
+        !sameText(status, "Vacation") &&
+        !sameText(status, "Absent"))
+    {
+        throw std::invalid_argument("Invalid manager status!");
+    }
+
+    copyText(workStatus, status, 30);
 }
+
 
 const char* Manager::getFullName() const
 {
@@ -95,7 +105,7 @@ Manager& Manager::operator=(const Manager& ob)
 
         setFullName(ob.fullName);
         setSkills(ob.skills);
-        setWorkStatus(ob.workStatus);
+        copyText(workStatus, ob.workStatus, 30);
     }
 
     return *this;
@@ -145,8 +155,6 @@ istream& operator>>(istream& in, Manager& manager)
     char skills[150];
     char workStatus[30];
 
-    in >> ws;
-
     if (!in.getline(teamName, 50) ||
         !in.getline(project, 50) ||
         !in.getline(leader, 50) ||
@@ -154,16 +162,46 @@ istream& operator>>(istream& in, Manager& manager)
         !in.getline(skills, 150) ||
         !in.getline(workStatus, 30))
     {
-        return in;
+        throw std::runtime_error("Invalid manager input!");
     }
 
-    manager.setName(teamName);
-    manager.setEntityType("Manager");
-    manager.setProject(project);
-    manager.setLeader(leader);
-    manager.setFullName(fullName);
-    manager.setSkills(skills);
-    manager.setWorkStatus(workStatus);
+    const char* p = fullName;
+
+    while (*p == ' ' || *p == '\t')
+        p++;
+
+    if (*p == '\0')
+        throw std::invalid_argument("Full name cannot be empty!");
+
+    p = skills;
+
+    while (*p == ' ' || *p == '\t')
+        p++;
+
+    if (*p == '\0')
+        throw std::invalid_argument("Skills cannot be empty!");
+
+    Manager temp(teamName, project, leader,
+        fullName, skills, workStatus);
+
+    manager = temp;
 
     return in;
+}
+
+bool Manager::sameText(const char* first, const char* second) const
+{
+    if (first == nullptr || second == nullptr)
+        return false;
+
+    while (*first != '\0' && *second != '\0')
+    {
+        if (*first != *second)
+            return false;
+
+        first++;
+        second++;
+    }
+
+    return *first == '\0' && *second == '\0';
 }

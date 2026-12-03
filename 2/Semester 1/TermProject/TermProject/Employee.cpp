@@ -1,6 +1,7 @@
 
-#include "Employee.h"
 
+#include "Employee.h"
+#include <stdexcept>
 
 Employee::Employee() : Team()
 {
@@ -42,10 +43,13 @@ void Employee::setPosition(const char* position)
     copyText(this->position, position, 50);
 }
 
+
 void Employee::setSalary(double salary)
 {
-    if (salary >= 0)
-        this->salary = salary;
+    if (!(salary >= 0))
+        throw std::invalid_argument("Salary cannot be negative!");
+
+    this->salary = salary;
 }
 
 const char* Employee::getFullName() const
@@ -177,22 +181,29 @@ istream& operator>>(istream& in, Employee& emp)
         !in.getline(position, 50) ||
         !(in >> salary))
     {
-        return in;
+        throw std::runtime_error("Invalid employee input!");
     }
 
-    if (salary < 0)
-    {
-        in.setstate(ios::failbit);
-        return in;
-    }
+    const char* p = fullName;
 
-    emp.setName(teamName);
-    emp.setEntityType("Employee");
-    emp.setProject(project);
-    emp.setLeader(leader);
-    emp.setFullName(fullName);
-    emp.setPosition(position);
-    emp.setSalary(salary);
+    while (*p == ' ' || *p == '\t')
+        p++;
+
+    if (*p == '\0')
+        throw std::invalid_argument("Full name cannot be empty!");
+
+    p = position;
+
+    while (*p == ' ' || *p == '\t')
+        p++;
+
+    if (*p == '\0')
+        throw std::invalid_argument("Position cannot be empty!");
+
+    Employee temp(teamName, project, leader,
+        fullName, position, salary);
+
+    emp = temp;
 
     return in;
 }

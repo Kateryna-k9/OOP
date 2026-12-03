@@ -9,6 +9,9 @@ private:
     char skills[150];
     char workStatus[30];
 
+
+    bool sameText(const char* first, const char* second) const;
+
 public:
     Manager();
 

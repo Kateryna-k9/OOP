@@ -43,6 +43,14 @@ void PersonnelSystem::expand()
 
 void PersonnelSystem::add(const Employee& emp)
 {
+    validateTeam(emp);
+
+    if (!hasText(emp.getFullName()) ||
+        !hasText(emp.getPosition()))
+    {
+        throw std::invalid_argument("Incomplete employee data!");
+    }
+
     expand();
 
     *(records + count) = new Employee(emp);
@@ -51,6 +59,15 @@ void PersonnelSystem::add(const Employee& emp)
 
 void PersonnelSystem::add(const Manager& manager)
 {
+    validateTeam(manager);
+
+    if (!hasText(manager.getFullName()) ||
+        !hasText(manager.getSkills()) ||
+        !hasText(manager.getWorkStatus()))
+    {
+        throw std::invalid_argument("Incomplete manager data!");
+    }
+
     expand();
 
     *(records + count) = new Manager(manager);
@@ -59,6 +76,15 @@ void PersonnelSystem::add(const Manager& manager)
 
 void PersonnelSystem::add(const Expert& expert)
 {
+    validateTeam(expert);
+
+    if (!hasText(expert.getFullName()) ||
+        !hasText(expert.getSpecialization()) ||
+        !hasText(expert.getFunctions()))
+    {
+        throw std::invalid_argument("Incomplete expert data!");
+    }
+
     expand();
 
     *(records + count) = new Expert(expert);
@@ -94,4 +120,30 @@ Team& PersonnelSystem::operator[](int index)
 const Team& PersonnelSystem::operator[](int index) const
 {
     return *getRecord(index);
+}
+
+bool PersonnelSystem::hasText(const char* value) const
+{
+    if (value == nullptr)
+        return false;
+
+    while (*value != '\0')
+    {
+        if (*value != ' ' && *value != '\t')
+            return true;
+
+        value++;
+    }
+
+    return false;
+}
+
+void PersonnelSystem::validateTeam(const Team& record) const
+{
+    if (!hasText(record.getName()) ||
+        !hasText(record.getProject()) ||
+        !hasText(record.getLeader()))
+    {
+        throw std::invalid_argument("Incomplete team data!");
+    }
 }

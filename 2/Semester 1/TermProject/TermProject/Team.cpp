@@ -1,5 +1,5 @@
-
 #include "Team.h"
+#include <stdexcept>
 
 void Team::copyText(char* destination, const char* source, int maxSize)
 {
@@ -19,10 +19,10 @@ void Team::copyText(char* destination, const char* source, int maxSize)
 
 Team::Team()
 {
-    setName("");
-    setEntityType("");
-    setProject("");
-    setLeader("");
+    *name = '\0';
+    *entityType = '\0';
+    *project = '\0';
+    *leader = '\0';
 }
 
 Team::Team(const char* name, const char* entityType,
@@ -34,12 +34,13 @@ Team::Team(const char* name, const char* entityType,
     setLeader(leader);
 }
 
+
 Team::Team(const Team& ob)
 {
-    setName(ob.name);
-    setEntityType(ob.entityType);
-    setProject(ob.project);
-    setLeader(ob.leader);
+    copyText(name, ob.name, 50);
+    copyText(entityType, ob.entityType, 30);
+    copyText(project, ob.project, 50);
+    copyText(leader, ob.leader, 50);
 }
 
 Team::~Team()
@@ -48,6 +49,9 @@ Team::~Team()
 
 void Team::setName(const char* name)
 {
+    if (!hasText(name))
+        throw std::invalid_argument("Team name cannot be empty!");
+
     copyText(this->name, name, 50);
 }
 
@@ -58,11 +62,17 @@ void Team::setEntityType(const char* entityType)
 
 void Team::setProject(const char* project)
 {
+    if (!hasText(project))
+        throw std::invalid_argument("Project cannot be empty!");
+
     copyText(this->project, project, 50);
 }
 
 void Team::setLeader(const char* leader)
 {
+    if (!hasText(leader))
+        throw std::invalid_argument("Leader cannot be empty!");
+
     copyText(this->leader, leader, 50);
 }
 
@@ -94,20 +104,18 @@ void Team::showInfo() const
     cout << "Leader: " << leader << endl;
 }
 
-
 Team& Team::operator=(const Team& ob)
 {
     if (this != &ob)
     {
-        setName(ob.name);
-        setEntityType(ob.entityType);
-        setProject(ob.project);
-        setLeader(ob.leader);
+        copyText(name, ob.name, 50);
+        copyText(entityType, ob.entityType, 30);
+        copyText(project, ob.project, 50);
+        copyText(leader, ob.leader, 50);
     }
 
     return *this;
 }
-
 
 bool Team::operator==(const Team& ob) const
 {
@@ -130,4 +138,20 @@ bool Team::operator==(const Team& ob) const
 bool Team::operator!=(const Team& ob) const
 {
     return !(*this == ob);
+}
+
+bool Team::hasText(const char* value) const
+{
+    if (value == nullptr)
+        return false;
+
+    while (*value != '\0')
+    {
+        if (*value != ' ' && *value != '\t')
+            return true;
+
+        value++;
+    }
+
+    return false;
 }

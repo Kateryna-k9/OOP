@@ -9,6 +9,8 @@ private:
     char specialization[100];
     char functions[150];
 
+    bool hasText(const char* value) const;
+
 public:
     Expert();
 

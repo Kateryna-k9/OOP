@@ -15,6 +15,9 @@ private:
 
     void expand();
 
+    bool hasText(const char* value) const;
+    void validateTeam(const Team& record) const;
+
 public:
     PersonnelSystem();
     ~PersonnelSystem();

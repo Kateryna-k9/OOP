@@ -13,6 +13,7 @@ protected:
     char leader[50];
 
     void copyText(char* destination, const char* source, int maxSize);
+    bool hasText(const char* value) const;
 
 public:
     

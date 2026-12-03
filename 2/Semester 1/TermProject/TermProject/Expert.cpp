@@ -1,12 +1,15 @@
 
 #include "Expert.h"
+#include <stdexcept>
+
 
 Expert::Expert() : Team()
 {
     setEntityType("Expert");
-    setFullName("");
-    setSpecialization("");
-    setFunctions("");
+
+    *fullName = '\0';
+    *specialization = '\0';
+    *functions = '\0';
 }
 
 Expert::Expert(const char* name, const char* project,
@@ -21,28 +24,36 @@ Expert::Expert(const char* name, const char* project,
 
 Expert::Expert(const Expert& ob) : Team(ob)
 {
-    setFullName(ob.fullName);
-    setSpecialization(ob.specialization);
-    setFunctions(ob.functions);
+    copyText(fullName, ob.fullName, 100);
+    copyText(specialization, ob.specialization, 100);
+    copyText(functions, ob.functions, 150);
 }
 
 Expert::~Expert()
 {
 }
 
-
 void Expert::setFullName(const char* fullName)
 {
+    if (!hasText(fullName))
+        throw std::invalid_argument("Full name cannot be empty!");
+
     copyText(this->fullName, fullName, 100);
 }
 
 void Expert::setSpecialization(const char* specialization)
 {
+    if (!hasText(specialization))
+        throw std::invalid_argument("Specialization cannot be empty!");
+
     copyText(this->specialization, specialization, 100);
 }
 
 void Expert::setFunctions(const char* functions)
 {
+    if (!hasText(functions))
+        throw std::invalid_argument("Functions cannot be empty!");
+
     copyText(this->functions, functions, 150);
 }
 
@@ -90,21 +101,19 @@ void Expert::showInfo() const
     cout << "Functions: " << functions << endl;
 }
 
-
 Expert& Expert::operator=(const Expert& ob)
 {
     if (this != &ob)
     {
         Team::operator=(ob);
 
-        setFullName(ob.fullName);
-        setSpecialization(ob.specialization);
-        setFunctions(ob.functions);
+        copyText(fullName, ob.fullName, 100);
+        copyText(specialization, ob.specialization, 100);
+        copyText(functions, ob.functions, 150);
     }
 
     return *this;
 }
-
 
 bool Expert::operator==(const Expert& ob) const
 {
@@ -151,8 +160,6 @@ istream& operator>>(istream& in, Expert& expert)
     char specialization[100];
     char functions[150];
 
-    in >> ws;
-
     if (!in.getline(teamName, 50) ||
         !in.getline(project, 50) ||
         !in.getline(leader, 50) ||
@@ -160,16 +167,29 @@ istream& operator>>(istream& in, Expert& expert)
         !in.getline(specialization, 100) ||
         !in.getline(functions, 150))
     {
-        return in;
+        throw std::runtime_error("Invalid expert input!");
     }
 
-    expert.setName(teamName);
-    expert.setEntityType("Expert");
-    expert.setProject(project);
-    expert.setLeader(leader);
-    expert.setFullName(fullName);
-    expert.setSpecialization(specialization);
-    expert.setFunctions(functions);
+    Expert temp(teamName, project, leader,
+        fullName, specialization, functions);
+
+    expert = temp;
 
     return in;
+}
+
+bool Expert::hasText(const char* value) const
+{
+    if (value == nullptr)
+        return false;
+
+    while (*value != '\0')
+    {
+        if (*value != ' ' && *value != '\t')
+            return true;
+
+        value++;
+    }
+
+    return false;
 }
