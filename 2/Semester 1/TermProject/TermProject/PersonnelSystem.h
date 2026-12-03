@@ -18,6 +18,10 @@ private:
     bool hasText(const char* value) const;
     void validateTeam(const Team& record) const;
 
+    bool sameText(const char* first, const char* second) const;
+
+    void readBinaryText(std::ifstream& in, char* text, int maxSize) const;
+
 public:
     PersonnelSystem();
     ~PersonnelSystem();
@@ -37,4 +41,8 @@ public:
     Team& operator[](int index);
     const Team& operator[](int index) const;
 
+    void saveToTextFile(const char* filename) const;
+    void loadFromTextFile(const char* filename);
+    void saveToBinaryFile(const char* filename) const;
+    void loadFromBinaryFile(const char* filename);
 };

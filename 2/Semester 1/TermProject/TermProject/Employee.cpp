@@ -207,3 +207,34 @@ istream& operator>>(istream& in, Employee& emp)
 
     return in;
 }
+
+void Employee::writeToTextFile(std::ofstream& out) const
+{
+    out << "Employee" << endl;
+    out << getName() << endl;
+    out << getProject() << endl;
+    out << getLeader() << endl;
+    out << fullName << endl;
+    out << position << endl;
+    out << salary << endl;
+}
+
+void Employee::writeToBinaryFile(std::ofstream& out) const
+{
+    int type = 1;
+
+    out.write((const char*)&type, sizeof(type));
+
+    writeBinaryText(out, getName());
+    writeBinaryText(out, getProject());
+    writeBinaryText(out, getLeader());
+
+    writeBinaryText(out, fullName);
+    writeBinaryText(out, position);
+
+    out.write((const char*)&salary, sizeof(salary));
+
+    if (!out)
+        throw std::runtime_error("Error writing employee data!");
+}
+

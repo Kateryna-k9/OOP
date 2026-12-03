@@ -1,0 +1,22 @@
+3
+Employee
+Development
+Website
+Ivanenko
+Petrenko Petro
+Programmer
+25000
+Manager
+Development
+Website
+Ivanenko
+Kovalenko Anna
+Personnel Management
+Active
+Expert
+Testing
+Mobile App
+Shevchenko
+Bondarenko Ivan
+Databases
+Data Analysis

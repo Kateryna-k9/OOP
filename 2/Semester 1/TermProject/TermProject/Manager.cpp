@@ -205,3 +205,32 @@ bool Manager::sameText(const char* first, const char* second) const
 
     return *first == '\0' && *second == '\0';
 }
+
+void Manager::writeToTextFile(std::ofstream& out) const
+{
+    out << "Manager" << endl;
+    out << getName() << endl;
+    out << getProject() << endl;
+    out << getLeader() << endl;
+    out << fullName << endl;
+    out << skills << endl;
+    out << workStatus << endl;
+}
+
+void Manager::writeToBinaryFile(std::ofstream& out) const
+{
+    int type = 2;
+
+    out.write((const char*)&type, sizeof(type));
+
+    writeBinaryText(out, getName());
+    writeBinaryText(out, getProject());
+    writeBinaryText(out, getLeader());
+
+    writeBinaryText(out, fullName);
+    writeBinaryText(out, skills);
+    writeBinaryText(out, workStatus);
+
+    if (!out)
+        throw std::runtime_error("Error writing manager data!");
+}

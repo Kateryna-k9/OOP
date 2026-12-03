@@ -155,3 +155,25 @@ bool Team::hasText(const char* value) const
 
     return false;
 }
+
+void Team::writeBinaryText(std::ofstream& out,
+    const char* text) const
+{
+    if (text == nullptr)
+        throw std::invalid_argument("Invalid text data!");
+
+    int length = 0;
+    const char* p = text;
+
+    while (*p != '\0')
+    {
+        length++;
+        p++;
+    }
+
+    out.write((const char*)&length, sizeof(length));
+    out.write(text, length);
+
+    if (!out)
+        throw std::runtime_error("Error writing binary data!");
+}

@@ -45,4 +45,7 @@ public:
     double getSalary() const;
 
     void showInfo() const override;
+
+    void writeToTextFile(std::ofstream& out) const override;
+    void writeToBinaryFile(std::ofstream& out) const override;
 };

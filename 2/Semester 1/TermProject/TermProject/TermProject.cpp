@@ -2,135 +2,149 @@
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
-#include "Expert.h"
+#include "PersonnelSystem.h"
 
 using namespace std;
 
-void testInput(Expert& expert, const char* project,
-    const char* specialization,
-    const char* functions)
-{
-    ofstream out("expert_input_test.txt");
-
-    if (!out)
-        throw runtime_error("Cannot create test file!");
-
-    out << "Development" << endl;
-    out << project << endl;
-    out << "Ivanenko" << endl;
-    out << "Petrenko Petro" << endl;
-    out << specialization << endl;
-    out << functions << endl;
-
-    out.close();
-
-    if (!out)
-        throw runtime_error("Cannot write test file!");
-
-    ifstream in("expert_input_test.txt");
-
-    if (!in)
-        throw runtime_error("Cannot open test file!");
-
-    try
-    {
-        in >> expert;
-        cout << "Data loaded successfully!" << endl;
-    }
-    catch (const exception& error)
-    {
-        cout << "Error: " << error.what() << endl;
-    }
-
-    in.close();
-
-    cout << "Project: "
-        << expert.getProject() << endl;
-
-    cout << "Specialization: "
-        << expert.getSpecialization() << endl;
-
-    cout << "Functions: "
-        << expert.getFunctions() << endl;
-}
-
 int main()
 {
-    Expert expert("Development", "Website",
+    PersonnelSystem system;
+
+    Employee emp("Development", "Website",
         "Ivanenko", "Petrenko Petro",
-        "Programming", "Consulting");
+        "Programmer", 25000);
+
+    Manager manager("Development", "Website",
+        "Ivanenko", "Kovalenko Anna",
+        "Personnel Management", "Active");
+
+    Expert expert("Testing", "Mobile App",
+        "Shevchenko", "Bondarenko Ivan",
+        "Databases", "Data Analysis");
 
     try
     {
-        cout << "=== INITIAL DATA ===" << endl;
+        cout << "=== SAVE BINARY DATA ===" << endl;
 
-        cout << "Project: "
-            << expert.getProject() << endl;
+        system.add(emp);
+        system.add(manager);
+        system.add(expert);
 
-        cout << "Specialization: "
-            << expert.getSpecialization() << endl;
+        system.saveToBinaryFile("personnel.bin");
 
-        cout << "Functions: "
-            << expert.getFunctions() << endl;
+        cout << "Data saved successfully!" << endl;
+        cout << "Total records: "
+            << system.getCount() << endl;
 
-        cout << "\n=== VALID INPUT ===" << endl;
+        cout << "\n=== LOAD BINARY DATA ===" << endl;
 
-        testInput(expert, "CRM Project",
-            "Databases", "Data Analysis");
+        PersonnelSystem loadedSystem;
 
-        cout << "\n=== EMPTY SPECIALIZATION ===" << endl;
+        loadedSystem.loadFromBinaryFile("personnel.bin");
 
-        testInput(expert, "Mobile App",
-            "", "Testing");
+        cout << "Data loaded successfully!" << endl;
+        cout << "Total records: "
+            << loadedSystem.getCount() << endl;
 
-        cout << "\n=== EMPTY FUNCTIONS ===" << endl;
+        for (int i = 0; i < loadedSystem.getCount(); i++)
+        {
+            cout << "\nRecord " << i + 1 << ":" << endl;
+            loadedSystem[i].showInfo();
+        }
 
-        testInput(expert, "Website",
-            "Networks", "");
+        cout << "\n=== RELOAD BINARY DATA ===" << endl;
 
-        cout << "\n=== EMPTY PROJECT ===" << endl;
+        loadedSystem.loadFromBinaryFile("personnel.bin");
 
-        testInput(expert, "",
-            "Programming", "Consulting");
+        cout << "Data reloaded successfully!" << endl;
+        cout << "Total records: "
+            << loadedSystem.getCount() << endl;
 
-        cout << "\n=== INVALID FULL NAME ===" << endl;
-
-        ofstream out("expert_input_test.txt");
-
-        if (!out)
-            throw runtime_error("Cannot create test file!");
-
-        out << "Development" << endl;
-        out << "Website" << endl;
-        out << "Ivanenko" << endl;
-        out << "   " << endl;
-        out << "Programming" << endl;
-        out << "Consulting" << endl;
-
-        out.close();
-
-        if (!out)
-            throw runtime_error("Cannot write test file!");
-
-        ifstream in("expert_input_test.txt");
-
-        if (!in)
-            throw runtime_error("Cannot open test file!");
+        cout << "\n=== MISSING FILE ===" << endl;
 
         try
         {
-            in >> expert;
-            cout << "Data loaded successfully!" << endl;
+            loadedSystem.loadFromBinaryFile(
+                "missing_personnel.bin");
         }
         catch (const exception& error)
         {
             cout << "Error: " << error.what() << endl;
         }
 
-        in.close();
+        cout << "Records after error: "
+            << loadedSystem.getCount() << endl;
 
-        cout << "Full name after error: "
-            << expert.getFullName() << endl;
+        cout << "\n=== INCOMPLETE FILE ===" << endl;
+
+        ofstream out("broken_personnel.bin", ios::binary);
+
+        if (!out)
+            throw runtime_error("Cannot create test file!");
+
+        int fileCount = 1;
+        int type = 1;
+
+        out.write((const char*)&fileCount, sizeof(fileCount));
+        out.write((const char*)&type, sizeof(type));
+
+        // No other data is written
+        out.close();
+
+        if (!out)
+            throw runtime_error("Cannot write test file!");
+
+        try
+        {
+            loadedSystem.loadFromBinaryFile(
+                "broken_personnel.bin");
+        }
+        catch (const exception& error)
+        {
+            cout << "Error: " << error.what() << endl;
+        }
+
+        cout << "Records after error: "
+            << loadedSystem.getCount() << endl;
+
+        cout << "\n=== INVALID TEXT LENGTH ===" << endl;
+
+        ofstream out2("invalid_personnel.bin", ios::binary);
+
+        if (!out2)
+            throw runtime_error("Cannot create test file!");
+
+        int badLength = 1000;
+
+        out2.write((const char*)&fileCount, sizeof(fileCount));
+        out2.write((const char*)&type, sizeof(type));
+        out2.write((const char*)&badLength, sizeof(badLength));
+
+        out2.close();
+
+        if (!out2)
+            throw runtime_error("Cannot write test file!");
+
+        try
+        {
+            loadedSystem.loadFromBinaryFile(
+                "invalid_personnel.bin");
+        }
+        catch (const exception& error)
+        {
+            cout << "Error: " << error.what() << endl;
+        }
+
+        cout << "Records after error: "
+            << loadedSystem.getCount() << endl;
+
+        cout << "\n=== FINAL CHECK ===" << endl;
+
+        cout << "Total records: "
+            << loadedSystem.getCount() << endl;
+
+        cout << "First record project: "
+            << loadedSystem[0].getProject() << endl;
     }
     catch (const exception& error)
     {

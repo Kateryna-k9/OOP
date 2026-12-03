@@ -1,6 +1,7 @@
 
 #pragma once
 #include <iostream>
+#include <fstream>
 
 using namespace std;
 
@@ -14,6 +15,9 @@ protected:
 
     void copyText(char* destination, const char* source, int maxSize);
     bool hasText(const char* value) const;
+
+    void writeBinaryText(std::ofstream& out, const char* text) const;
+
 
 public:
     
@@ -47,4 +51,6 @@ public:
 
     virtual void showInfo() const = 0;
 
+    virtual void writeToTextFile(std::ofstream& out) const = 0;
+    virtual void writeToBinaryFile(std::ofstream& out) const = 0;
 };

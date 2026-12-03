@@ -193,3 +193,32 @@ bool Expert::hasText(const char* value) const
 
     return false;
 }
+
+void Expert::writeToTextFile(std::ofstream& out) const
+{
+    out << "Expert" << endl;
+    out << getName() << endl;
+    out << getProject() << endl;
+    out << getLeader() << endl;
+    out << fullName << endl;
+    out << specialization << endl;
+    out << functions << endl;
+}
+
+void Expert::writeToBinaryFile(std::ofstream& out) const
+{
+    int type = 3;
+
+    out.write((const char*)&type, sizeof(type));
+
+    writeBinaryText(out, getName());
+    writeBinaryText(out, getProject());
+    writeBinaryText(out, getLeader());
+
+    writeBinaryText(out, fullName);
+    writeBinaryText(out, specialization);
+    writeBinaryText(out, functions);
+
+    if (!out)
+        throw std::runtime_error("Error writing expert data!");
+}
