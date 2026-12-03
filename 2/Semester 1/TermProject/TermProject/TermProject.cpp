@@ -1,6 +1,6 @@
 
 #include <iostream>
-#include <fstream>
+#include <set>
 #include <stdexcept>
 #include "PersonnelSystem.h"
 
@@ -10,9 +10,17 @@ int main()
 {
     PersonnelSystem system;
 
-    Employee emp("Development", "Website",
+    Employee emp1("Development", "Website",
         "Ivanenko", "Petrenko Petro",
         "Programmer", 25000);
+
+    Employee emp2("Development", "Website",
+        "Ivanenko", "Melnyk Olena",
+        "Analyst", 35000);
+
+    Employee emp3("Testing", "Mobile App",
+        "Shevchenko", "Sydorenko Ivan",
+        "Operator", 25000);
 
     Manager manager("Development", "Website",
         "Ivanenko", "Kovalenko Anna",
@@ -24,131 +32,101 @@ int main()
 
     try
     {
-        cout << "=== SAVE BINARY DATA ===" << endl;
-
-        system.add(emp);
+        system.add(emp1);
+        system.add(emp2);
+        system.add(emp3);
         system.add(manager);
         system.add(expert);
 
-        system.saveToBinaryFile("personnel.bin");
+        cout << "=== CREATE SALARY SET ===" << endl;
 
-        cout << "Data saved successfully!" << endl;
-        cout << "Total records: "
+        set<double> salaries = system.getUniqueSalaries();
+
+        cout << "Total personnel records: "
             << system.getCount() << endl;
 
-        cout << "\n=== LOAD BINARY DATA ===" << endl;
+        cout << "Unique salary count: "
+            << salaries.size() << endl;
 
-        PersonnelSystem loadedSystem;
+        cout << "\n=== UNIQUE SALARIES ===" << endl;
 
-        loadedSystem.loadFromBinaryFile("personnel.bin");
-
-        cout << "Data loaded successfully!" << endl;
-        cout << "Total records: "
-            << loadedSystem.getCount() << endl;
-
-        for (int i = 0; i < loadedSystem.getCount(); i++)
+        for (auto it = salaries.begin();
+            it != salaries.end(); it++)
         {
-            cout << "\nRecord " << i + 1 << ":" << endl;
-            loadedSystem[i].showInfo();
+            cout << *it << endl;
         }
 
-        cout << "\n=== RELOAD BINARY DATA ===" << endl;
+        cout << "\n=== FIND SALARY ===" << endl;
 
-        loadedSystem.loadFromBinaryFile("personnel.bin");
+        auto it = salaries.find(35000);
 
-        cout << "Data reloaded successfully!" << endl;
-        cout << "Total records: "
-            << loadedSystem.getCount() << endl;
+        if (it != salaries.end())
+            cout << "Salary 35000 found!" << endl;
+        else
+            cout << "Salary 35000 not found!" << endl;
 
-        cout << "\n=== MISSING FILE ===" << endl;
+        it = salaries.find(30000);
 
-        try
+        if (it != salaries.end())
+            cout << "Salary 30000 found!" << endl;
+        else
+            cout << "Salary 30000 not found!" << endl;
+
+        cout << "\n=== REMOVE SALARY FROM SET ===" << endl;
+
+        salaries.erase(25000);
+
+        cout << "Set size: "
+            << salaries.size() << endl;
+
+        cout << "Remaining salaries:" << endl;
+
+        for (auto it = salaries.begin();
+            it != salaries.end(); it++)
         {
-            loadedSystem.loadFromBinaryFile(
-                "missing_personnel.bin");
-        }
-        catch (const exception& error)
-        {
-            cout << "Error: " << error.what() << endl;
-        }
-
-        cout << "Records after error: "
-            << loadedSystem.getCount() << endl;
-
-        cout << "\n=== INCOMPLETE FILE ===" << endl;
-
-        ofstream out("broken_personnel.bin", ios::binary);
-
-        if (!out)
-            throw runtime_error("Cannot create test file!");
-
-        int fileCount = 1;
-        int type = 1;
-
-        out.write((const char*)&fileCount, sizeof(fileCount));
-        out.write((const char*)&type, sizeof(type));
-
-        // No other data is written
-        out.close();
-
-        if (!out)
-            throw runtime_error("Cannot write test file!");
-
-        try
-        {
-            loadedSystem.loadFromBinaryFile(
-                "broken_personnel.bin");
-        }
-        catch (const exception& error)
-        {
-            cout << "Error: " << error.what() << endl;
+            cout << *it << endl;
         }
 
-        cout << "Records after error: "
-            << loadedSystem.getCount() << endl;
+        cout << "PersonnelSystem records: "
+            << system.getCount() << endl;
 
-        cout << "\n=== INVALID TEXT LENGTH ===" << endl;
+        cout << "\n=== REBUILD SET ===" << endl;
 
-        ofstream out2("invalid_personnel.bin", ios::binary);
+        salaries = system.getUniqueSalaries();
 
-        if (!out2)
-            throw runtime_error("Cannot create test file!");
+        cout << "Unique salary count: "
+            << salaries.size() << endl;
 
-        int badLength = 1000;
-
-        out2.write((const char*)&fileCount, sizeof(fileCount));
-        out2.write((const char*)&type, sizeof(type));
-        out2.write((const char*)&badLength, sizeof(badLength));
-
-        out2.close();
-
-        if (!out2)
-            throw runtime_error("Cannot write test file!");
-
-        try
+        for (auto it = salaries.begin();
+            it != salaries.end(); it++)
         {
-            loadedSystem.loadFromBinaryFile(
-                "invalid_personnel.bin");
-        }
-        catch (const exception& error)
-        {
-            cout << "Error: " << error.what() << endl;
+            cout << *it << endl;
         }
 
-        cout << "Records after error: "
-            << loadedSystem.getCount() << endl;
+        cout << "\n=== CLEAR SET ===" << endl;
 
-        cout << "\n=== FINAL CHECK ===" << endl;
+        salaries.clear();
 
-        cout << "Total records: "
-            << loadedSystem.getCount() << endl;
+        cout << "Set size: "
+            << salaries.size() << endl;
 
-        cout << "First record project: "
-            << loadedSystem[0].getProject() << endl;
+        cout << "PersonnelSystem records: "
+            << system.getCount() << endl;
+
+        cout << "\n=== EMPTY SYSTEM ===" << endl;
+
+        PersonnelSystem emptySystem;
+
+        set<double> emptySalaries =
+            emptySystem.getUniqueSalaries();
+
+        cout << "Unique salary count: "
+            << emptySalaries.size() << endl;
     }
     catch (const exception& error)
     {
-        cout << "Error: " << error.what() << endl;
+        cout << "Error: "
+            << error.what() << endl;
     }
 
     return 0;

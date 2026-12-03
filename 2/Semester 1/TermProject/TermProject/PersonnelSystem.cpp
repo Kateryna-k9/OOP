@@ -474,3 +474,103 @@ void PersonnelSystem::loadFromBinaryFile(const char* filename)
     temp.count = oldCount;
     temp.capacity = oldCapacity;
 }
+
+void PersonnelSystem::collectSalaryStatistics(
+    Statistics<double>& stats) const
+{
+    stats.clear();
+
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        const Employee* emp =
+            dynamic_cast<const Employee*>(record);
+
+        if (emp != nullptr)
+        {
+            stats.addValue(emp->getSalary());
+        }
+    }
+}
+
+vector<const Team*> PersonnelSystem::getRecordsVector() const
+{
+    vector<const Team*> result;
+
+    for (int i = 0; i < count; i++)
+    {
+        result.push_back(getRecord(i));
+    }
+
+    return result;
+}
+
+list<const Manager*> PersonnelSystem::getManagersList() const
+{
+    list<const Manager*> result;
+
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        const Manager* manager =
+            dynamic_cast<const Manager*>(record);
+
+        if (manager != nullptr)
+        {
+            result.push_back(manager);
+        }
+    }
+
+    return result;
+}
+
+map<int, int> PersonnelSystem::getPersonnelCountByType() const
+{
+    map<int, int> result;
+
+    result[1] = 0;  // Employee
+    result[2] = 0;  // Manager
+    result[3] = 0;  // Expert
+
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        if (dynamic_cast<const Employee*>(record) != nullptr)
+        {
+            result[1]++;
+        }
+        else if (dynamic_cast<const Manager*>(record) != nullptr)
+        {
+            result[2]++;
+        }
+        else if (dynamic_cast<const Expert*>(record) != nullptr)
+        {
+            result[3]++;
+        }
+    }
+
+    return result;
+}
+
+set<double> PersonnelSystem::getUniqueSalaries() const
+{
+    set<double> salaries;
+
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        const Employee* emp =
+            dynamic_cast<const Employee*>(record);
+
+        if (emp != nullptr)
+        {
+            salaries.insert(emp->getSalary());
+        }
+    }
+
+    return salaries;
+}

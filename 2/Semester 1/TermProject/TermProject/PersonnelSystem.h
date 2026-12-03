@@ -5,6 +5,13 @@
 #include "Employee.h"
 #include "Manager.h"
 #include "Expert.h"
+#include "Statistics.h"
+#include <vector>
+#include <list>
+#include <map>
+#include <set>
+
+using namespace std;
 
 class PersonnelSystem
 {
@@ -37,9 +44,15 @@ public:
     Team* getRecord(int index);
     const Team* getRecord(int index) const;
 
+   vector<const Team*> getRecordsVector() const;
+   list<const Manager*> getManagersList() const;
+   map<int, int> getPersonnelCountByType() const;
+   set<double> getUniqueSalaries() const;
 
     Team& operator[](int index);
     const Team& operator[](int index) const;
+
+    void collectSalaryStatistics(Statistics<double>& stats) const;
 
     void saveToTextFile(const char* filename) const;
     void loadFromTextFile(const char* filename);
