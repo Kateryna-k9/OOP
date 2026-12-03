@@ -40,6 +40,12 @@ public:
     void add(const Manager& manager);
     void add(const Expert& expert);
 
+    void removeRecord(int index);
+
+    void updateRecord(int index, const Employee& employee);
+    void updateRecord(int index, const Manager& manager);
+    void updateRecord(int index, const Expert& expert);
+
     int getCount() const;
     Team* getRecord(int index);
     const Team* getRecord(int index) const;
@@ -48,6 +54,15 @@ public:
    list<const Manager*> getManagersList() const;
    map<int, int> getPersonnelCountByType() const;
    set<double> getUniqueSalaries() const;
+
+   vector<double> getSortedSalaries() const;
+   const Manager* findFirstActiveManager() const;
+   int countActiveManagers() const;
+   vector<const Team*> getSortedRecordsByName() const;
+   const Team* findRecordByFullName(const char* fullName) const;
+   vector<const Team*> findRecordsByTeam(const char* teamName) const;
+   vector<const Expert*> findExpertsBySpecialization(
+       const char* specialization) const;
 
     Team& operator[](int index);
     const Team& operator[](int index) const;

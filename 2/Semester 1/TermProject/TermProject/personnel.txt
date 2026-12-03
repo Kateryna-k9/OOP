@@ -4,19 +4,19 @@ Development
 Website
 Ivanenko
 Petrenko Petro
-Programmer
-25000
+Analyst
+32000
 Manager
 Development
 Website
 Ivanenko
 Kovalenko Anna
-Personnel Management
+Team Coordination
 Active
 Expert
 Testing
 Mobile App
 Shevchenko
 Bondarenko Ivan
-Databases
-Data Analysis
+Cybersecurity
+Security Testing

@@ -1,6 +1,6 @@
 
 #include <iostream>
-#include <set>
+#include <vector>
 #include <stdexcept>
 #include "PersonnelSystem.h"
 
@@ -10,123 +10,139 @@ int main()
 {
     PersonnelSystem system;
 
-    Employee emp1("Development", "Website",
+    Employee emp("Development", "Website",
         "Ivanenko", "Petrenko Petro",
         "Programmer", 25000);
-
-    Employee emp2("Development", "Website",
-        "Ivanenko", "Melnyk Olena",
-        "Analyst", 35000);
-
-    Employee emp3("Testing", "Mobile App",
-        "Shevchenko", "Sydorenko Ivan",
-        "Operator", 25000);
 
     Manager manager("Development", "Website",
         "Ivanenko", "Kovalenko Anna",
         "Personnel Management", "Active");
 
-    Expert expert("Testing", "Mobile App",
+    Expert expert1("Testing", "Mobile App",
         "Shevchenko", "Bondarenko Ivan",
         "Databases", "Data Analysis");
 
+    Expert expert2("Development", "Website",
+        "Ivanenko", "Sydorenko Oleg",
+        "Databases", "Database Support");
+
+    Expert expert3("Testing", "Mobile App",
+        "Shevchenko", "Hnatiuk Maria",
+        "Cybersecurity", "Security Testing");
+
     try
     {
-        system.add(emp1);
-        system.add(emp2);
-        system.add(emp3);
+        system.add(emp);
         system.add(manager);
-        system.add(expert);
+        system.add(expert1);
+        system.add(expert2);
+        system.add(expert3);
 
-        cout << "=== CREATE SALARY SET ===" << endl;
+        cout << "=== PERSONNEL SYSTEM ===" << endl;
 
-        set<double> salaries = system.getUniqueSalaries();
-
-        cout << "Total personnel records: "
+        cout << "Total records: "
             << system.getCount() << endl;
 
-        cout << "Unique salary count: "
-            << salaries.size() << endl;
+        cout << "\n=== FIND DATABASE EXPERTS ===" << endl;
 
-        cout << "\n=== UNIQUE SALARIES ===" << endl;
+        vector<const Expert*> databaseExperts =
+            system.findExpertsBySpecialization("Databases");
 
-        for (auto it = salaries.begin();
-            it != salaries.end(); it++)
+        cout << "Found experts: "
+            << databaseExperts.size() << endl;
+
+        for (auto it = databaseExperts.begin();
+            it != databaseExperts.end(); it++)
         {
-            cout << *it << endl;
+            cout << (*it)->getFullName()
+                << " - " << (*it)->getSpecialization()
+                << endl;
         }
 
-        cout << "\n=== FIND SALARY ===" << endl;
+        cout << "\n=== FIND CYBERSECURITY EXPERTS ===" << endl;
 
-        auto it = salaries.find(35000);
+        vector<const Expert*> securityExperts =
+            system.findExpertsBySpecialization("Cybersecurity");
 
-        if (it != salaries.end())
-            cout << "Salary 35000 found!" << endl;
-        else
-            cout << "Salary 35000 not found!" << endl;
+        cout << "Found experts: "
+            << securityExperts.size() << endl;
 
-        it = salaries.find(30000);
-
-        if (it != salaries.end())
-            cout << "Salary 30000 found!" << endl;
-        else
-            cout << "Salary 30000 not found!" << endl;
-
-        cout << "\n=== REMOVE SALARY FROM SET ===" << endl;
-
-        salaries.erase(25000);
-
-        cout << "Set size: "
-            << salaries.size() << endl;
-
-        cout << "Remaining salaries:" << endl;
-
-        for (auto it = salaries.begin();
-            it != salaries.end(); it++)
+        for (auto it = securityExperts.begin();
+            it != securityExperts.end(); it++)
         {
-            cout << *it << endl;
+            cout << (*it)->getFullName()
+                << " - " << (*it)->getSpecialization()
+                << endl;
         }
 
-        cout << "PersonnelSystem records: "
-            << system.getCount() << endl;
+        cout << "\n=== SPECIALIZATION NOT FOUND ===" << endl;
 
-        cout << "\n=== REBUILD SET ===" << endl;
+        vector<const Expert*> unknown =
+            system.findExpertsBySpecialization("Programming");
 
-        salaries = system.getUniqueSalaries();
+        cout << "Found experts: "
+            << unknown.size() << endl;
 
-        cout << "Unique salary count: "
-            << salaries.size() << endl;
+        cout << "\n=== CASE SENSITIVITY ===" << endl;
 
-        for (auto it = salaries.begin();
-            it != salaries.end(); it++)
+        vector<const Expert*> lowerCase =
+            system.findExpertsBySpecialization("databases");
+
+        cout << "Found experts: "
+            << lowerCase.size() << endl;
+
+        cout << "\n=== INVALID SPECIALIZATION ===" << endl;
+
+        try
         {
-            cout << *it << endl;
+            system.findExpertsBySpecialization("   ");
+        }
+        catch (const invalid_argument& error)
+        {
+            cout << "Error: " << error.what() << endl;
         }
 
-        cout << "\n=== CLEAR SET ===" << endl;
+        cout << "\n=== NULL SPECIALIZATION ===" << endl;
 
-        salaries.clear();
-
-        cout << "Set size: "
-            << salaries.size() << endl;
-
-        cout << "PersonnelSystem records: "
-            << system.getCount() << endl;
+        try
+        {
+            system.findExpertsBySpecialization(nullptr);
+        }
+        catch (const invalid_argument& error)
+        {
+            cout << "Error: " << error.what() << endl;
+        }
 
         cout << "\n=== EMPTY SYSTEM ===" << endl;
 
         PersonnelSystem emptySystem;
 
-        set<double> emptySalaries =
-            emptySystem.getUniqueSalaries();
+        vector<const Expert*> emptyResult =
+            emptySystem.findExpertsBySpecialization("Databases");
 
-        cout << "Unique salary count: "
-            << emptySalaries.size() << endl;
+        cout << "Found experts: "
+            << emptyResult.size() << endl;
+
+        cout << "\n=== CHECK EXPERT OPERATOR ===" << endl;
+
+        cout << "Expert 1 - Databases: "
+            << expert1("Databases") << endl;
+
+        cout << "Expert 1 - Cybersecurity: "
+            << expert1("Cybersecurity") << endl;
+
+        cout << "\n=== FINAL CHECK ===" << endl;
+
+        cout << "Total records: "
+            << system.getCount() << endl;
+
+        cout << "First record type: "
+            << system.getRecord(0)->getEntityType()
+            << endl;
     }
     catch (const exception& error)
     {
-        cout << "Error: "
-            << error.what() << endl;
+        cout << "Error: " << error.what() << endl;
     }
 
     return 0;

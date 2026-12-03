@@ -142,6 +142,8 @@
     <ClCompile Include="Employee.cpp" />
     <ClCompile Include="Expert.cpp" />
     <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="PersonnelNameComparator.cpp" />
+    <ClCompile Include="PersonnelNameSearch.cpp" />
     <ClCompile Include="PersonnelSystem.cpp" />
     <ClCompile Include="Statistics.cpp" />
     <ClCompile Include="Team.cpp" />
@@ -151,6 +153,8 @@
     <ClInclude Include="Employee.h" />
     <ClInclude Include="Expert.h" />
     <ClInclude Include="Manager.h" />
+    <ClInclude Include="PersonnelNameComparator.h" />
+    <ClInclude Include="PersonnelNameSearch.h" />
     <ClInclude Include="PersonnelSystem.h" />
     <ClInclude Include="Statistics.h" />
     <ClInclude Include="Team.h" />

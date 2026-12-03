@@ -1,6 +1,9 @@
 #include "PersonnelSystem.h"
+#include "PersonnelNameComparator.h"
+#include "PersonnelNameSearch.h"
 #include <fstream>
 #include <stdexcept>
+#include <algorithm>
 
 using namespace std;
 
@@ -19,6 +22,11 @@ PersonnelSystem::~PersonnelSystem()
     }
 
     delete[] records;
+}
+
+bool isActiveManagerRecord(const Manager* manager)
+{
+    return manager != nullptr && manager->isActive();
 }
 
 void PersonnelSystem::expand()
@@ -574,3 +582,221 @@ set<double> PersonnelSystem::getUniqueSalaries() const
 
     return salaries;
 }
+
+vector<double> PersonnelSystem::getSortedSalaries() const
+{
+    vector<double> salaries;
+
+    
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        const Employee* emp =
+            dynamic_cast<const Employee*>(record);
+
+        if (emp != nullptr)
+        {
+            salaries.push_back(emp->getSalary());
+        }
+    }
+
+    
+    sort(salaries.begin(), salaries.end());
+
+    return salaries;
+}
+
+const Manager* PersonnelSystem::findFirstActiveManager() const
+{
+    list<const Manager*> managers = getManagersList();
+
+    auto it = find_if(
+        managers.begin(),
+        managers.end(),
+        isActiveManagerRecord
+    );
+
+    if (it == managers.end())
+        return nullptr;
+
+    return *it;
+}
+
+int PersonnelSystem::countActiveManagers() const
+{
+    list<const Manager*> managers = getManagersList();
+
+    int activeCount = count_if(
+        managers.begin(),
+        managers.end(),
+        isActiveManagerRecord
+    );
+
+    return activeCount;
+}
+
+vector<const Team*> PersonnelSystem::getSortedRecordsByName() const
+{
+    vector<const Team*> result = getRecordsVector();
+
+    sort(result.begin(), result.end(),
+        PersonnelNameComparator());
+
+    return result;
+}
+
+void PersonnelSystem::removeRecord(int index)
+{
+    if (index < 0 || index >= count)
+        throw out_of_range("Invalid record index!");
+    
+    delete* (records + index);
+
+    for (int i = index; i < count - 1; i++)
+    {
+        *(records + i) = *(records + i + 1);
+    }
+
+    count--;
+
+    *(records + count) = nullptr;
+}
+
+void PersonnelSystem::updateRecord(
+    int index, const Employee& employee)
+{
+    if (index < 0 || index >= count)
+        throw out_of_range("Invalid record index!");
+
+    Employee* current =
+        dynamic_cast<Employee*>(*(records + index));
+
+    if (current == nullptr)
+        throw invalid_argument("Record type mismatch!");
+
+    Employee checked(
+        employee.getName(),
+        employee.getProject(),
+        employee.getLeader(),
+        employee.getFullName(),
+        employee.getPosition(),
+        employee.getSalary()
+    );
+
+    *current = checked;
+}
+
+void PersonnelSystem::updateRecord(
+    int index, const Manager& manager)
+{
+    if (index < 0 || index >= count)
+        throw out_of_range("Invalid record index!");
+
+    Manager* current =
+        dynamic_cast<Manager*>(*(records + index));
+
+    if (current == nullptr)
+        throw invalid_argument("Record type mismatch!");
+
+    Manager checked(
+        manager.getName(),
+        manager.getProject(),
+        manager.getLeader(),
+        manager.getFullName(),
+        manager.getSkills(),
+        manager.getWorkStatus()
+    );
+
+    *current = checked;
+}
+
+void PersonnelSystem::updateRecord(
+    int index, const Expert& expert)
+{
+    if (index < 0 || index >= count)
+        throw out_of_range("Invalid record index!");
+
+    Expert* current =
+        dynamic_cast<Expert*>(*(records + index));
+
+    if (current == nullptr)
+        throw invalid_argument("Record type mismatch!");
+
+    Expert checked(
+        expert.getName(),
+        expert.getProject(),
+        expert.getLeader(),
+        expert.getFullName(),
+        expert.getSpecialization(),
+        expert.getFunctions()
+    );
+
+    *current = checked;
+}
+
+const Team* PersonnelSystem::findRecordByFullName(
+    const char* fullName) const
+{
+    vector<const Team*> personnel = getRecordsVector();
+
+    auto it = find_if(
+        personnel.begin(),
+        personnel.end(),
+        PersonnelNameSearch(fullName)
+    );
+
+    if (it == personnel.end())
+        return nullptr;
+
+    return *it;
+}
+
+vector<const Team*> PersonnelSystem::findRecordsByTeam(
+    const char* teamName) const
+{
+    if (!hasText(teamName))
+        throw invalid_argument("Invalid team name!");
+
+    vector<const Team*> result;
+
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        if (sameText(record->getName(), teamName))
+        {
+            result.push_back(record);
+        }
+    }
+
+    return result;
+}
+
+vector<const Expert*> PersonnelSystem::findExpertsBySpecialization(
+    const char* specialization) const
+{
+    if (!hasText(specialization))
+        throw invalid_argument("Invalid specialization!");
+
+    vector<const Expert*> result;
+
+    for (int i = 0; i < count; i++)
+    {
+        const Team* record = getRecord(i);
+
+        const Expert* expert =
+            dynamic_cast<const Expert*>(record);
+
+        if (expert != nullptr)
+        {
+            if ((*expert)(specialization))
+            {
+                result.push_back(expert);
+            }
+        }
+    }
+
+    return result;
+}
+
