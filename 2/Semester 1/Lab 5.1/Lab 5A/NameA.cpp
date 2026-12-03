@@ -1,4 +1,4 @@
-#include "NameA.h"
+
 #include "NameA.h"
 #include <fstream>
 #include <utility>

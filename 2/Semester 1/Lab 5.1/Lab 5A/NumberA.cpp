@@ -1,4 +1,4 @@
-#include "NUMBER.h"
+#include "NumberA.h"
 
 NUMBER::NUMBER() {
     *number = '\0';

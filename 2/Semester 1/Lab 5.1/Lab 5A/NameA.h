@@ -2,7 +2,7 @@
 
 #include <iostream>
 #include <map>
-#include "NUMBER.h"
+#include "NumberA.h"
 
 using namespace std;
 

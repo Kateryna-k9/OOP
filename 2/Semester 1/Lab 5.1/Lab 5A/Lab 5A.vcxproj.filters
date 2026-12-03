@@ -21,7 +21,7 @@
     <ClCompile Include="NameA.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Number.cpp">
+    <ClCompile Include="NumberA.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -29,7 +29,7 @@
     <ClInclude Include="NameA.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Number.h">
+    <ClInclude Include="NumberA.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
