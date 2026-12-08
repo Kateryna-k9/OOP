@@ -4,19 +4,19 @@ Development
 Website
 Ivanenko
 Petrenko Petro
-Analyst
-32000
+Senior Analyst
+40000
 Manager
 Development
 Website
 Ivanenko
 Kovalenko Anna
-Team Coordination
-Active
+Project Planning
+Vacation
 Expert
 Testing
 Mobile App
 Shevchenko
 Bondarenko Ivan
-Cybersecurity
-Security Testing
+Databases
+Database Optimization
