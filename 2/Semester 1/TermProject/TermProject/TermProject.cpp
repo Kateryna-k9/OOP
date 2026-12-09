@@ -1,16 +1,16 @@
 
-#include "PersonnelSystem.h"
-#include "PersonnelMenu.h"
+#include "MyForm.h"
 
-using namespace std;
+using namespace System;
+using namespace System::Windows::Forms;
 
-int main()
+[STAThreadAttribute]
+int main(array<String^>^ args)
 {
-    PersonnelSystem system;
+    Application::EnableVisualStyles();
+    Application::SetCompatibleTextRenderingDefault(false);
 
-    PersonnelMenu menu(system);
-
-    menu.run();
+    Application::Run(gcnew TermProject::MyForm());
 
     return 0;
 }
