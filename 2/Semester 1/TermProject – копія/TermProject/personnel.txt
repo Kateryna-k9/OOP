@@ -1,0 +1,22 @@
+3
+Employee
+Development
+Website
+Ivanenko
+Petrenko Petro
+Senior Analyst
+40000
+Manager
+Development
+Website
+Ivanenko
+Kovalenko Anna
+Project Planning
+Vacation
+Expert
+Testing
+Mobile App
+Shevchenko
+Bondarenko Ivan
+Databases
+Database Optimization
