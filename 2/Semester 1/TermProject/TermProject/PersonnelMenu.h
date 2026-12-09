@@ -26,6 +26,18 @@ private:
 
     void searchExpertsBySpecialization();
 
+    void showSortedPersonnel() const;
+
+    void showSortedSalaries() const;
+
+    void showSalaryStatistics() const;
+
+    void showPersonnelCountStatistics() const;
+
+    void showUniqueSalaries() const;
+
+    void showManagerStatistics() const;
+
     void addEmployee();
     void addManager();
     void addExpert();

@@ -1,5 +1,10 @@
 
 #include "PersonnelMenu.h"
+#include "PersonnelNameComparator.h"
+#include "Statistics.h"
+#include <map>
+#include <set>
+#include <list>
 #include <iostream>
 #include <stdexcept>
 
@@ -27,6 +32,12 @@ void PersonnelMenu::showMenu() const
     cout << "11. Search personnel by full name" << endl;
     cout << "12. Search personnel by team" << endl;
     cout << "13. Search experts by specialization" << endl;
+    cout << "14. Sort personnel by full name" << endl;
+    cout << "15. Sort employee salaries" << endl;
+    cout << "16. Employee salary statistics" << endl;
+    cout << "17. Personnel count statistics" << endl;
+    cout << "18. Show unique employee salaries" << endl;
+    cout << "19. Manager statistics" << endl;
     cout << "0. Exit" << endl;
     cout << "==========================================" << endl;
 }
@@ -426,6 +437,207 @@ void PersonnelMenu::searchExpertsBySpecialization()
     }
 }
 
+void PersonnelMenu::showSortedPersonnel() const
+{
+    if (system.getCount() == 0)
+    {
+        cout << "No personnel records!" << endl;
+        return;
+    }
+
+    cout << "\n=== PERSONNEL SORTED BY NAME ===" << endl;
+
+    vector<const Team*> sorted =
+        system.getSortedRecordsByName();
+
+    PersonnelNameComparator comparator;
+
+    cout << "Total records: "
+        << sorted.size() << endl;
+
+    int number = 1;
+
+    for (auto it = sorted.begin();
+        it != sorted.end(); it++)
+    {
+        cout << number << ". "
+            << comparator.getFullName(*it)
+            << " - " << (*it)->getEntityType()
+            << endl;
+
+        number++;
+    }
+}
+
+void PersonnelMenu::showSortedSalaries() const
+{
+    if (system.getCount() == 0)
+    {
+        cout << "No personnel records!" << endl;
+        return;
+    }
+
+    cout << "\n=== EMPLOYEE SALARIES SORTED ===" << endl;
+
+    vector<double> salaries =
+        system.getSortedSalaries();
+
+    if (salaries.empty())
+    {
+        cout << "No employees found!" << endl;
+        return;
+    }
+
+    cout << "Total employees: "
+        << salaries.size() << endl;
+
+    int number = 1;
+
+    for (auto it = salaries.begin();
+        it != salaries.end(); it++)
+    {
+        cout << number << ". Salary: "
+            << *it << endl;
+
+        number++;
+    }
+}
+
+void PersonnelMenu::showSalaryStatistics() const
+{
+    if (system.getCount() == 0)
+    {
+        cout << "No personnel records!" << endl;
+        return;
+    }
+
+    cout << "\n=== EMPLOYEE SALARY STATISTICS ===" << endl;
+
+    Statistics<double> stats;
+
+    system.collectSalaryStatistics(stats);
+
+    if (stats.getCount() == 0)
+    {
+        cout << "No employees found!" << endl;
+        return;
+    }
+
+    cout << "Total employees: "
+        << stats.getCount() << endl;
+
+    cout << "Total salary: "
+        << stats.getSum() << endl;
+
+    cout << "Average salary: "
+        << stats.getAverage() << endl;
+}
+
+void PersonnelMenu::showPersonnelCountStatistics() const
+{
+    cout << "\n=== PERSONNEL COUNT STATISTICS ===" << endl;
+
+    map<int, int> counts =
+        system.getPersonnelCountByType();
+
+    cout << "Employees: "
+        << counts.at(1) << endl;
+
+    cout << "Managers: "
+        << counts.at(2) << endl;
+
+    cout << "Experts: "
+        << counts.at(3) << endl;
+
+    cout << "Total personnel: "
+        << system.getCount() << endl;
+}
+
+void PersonnelMenu::showUniqueSalaries() const
+{
+    if (system.getCount() == 0)
+    {
+        cout << "No personnel records!" << endl;
+        return;
+    }
+
+    cout << "\n=== UNIQUE EMPLOYEE SALARIES ===" << endl;
+
+    set<double> salaries = system.getUniqueSalaries();
+
+    if (salaries.empty())
+    {
+        cout << "No employees found!" << endl;
+        return;
+    }
+
+    cout << "Unique salaries: "
+        << salaries.size() << endl;
+
+    int number = 1;
+
+    for (auto it = salaries.begin();
+        it != salaries.end(); it++)
+    {
+        cout << number << ". Salary: "
+            << *it << endl;
+
+        number++;
+    }
+}
+
+void PersonnelMenu::showManagerStatistics() const
+{
+    cout << "\n=== MANAGER STATISTICS ===" << endl;
+
+    list<const Manager*> managers =
+        system.getManagersList();
+
+    cout << "Total managers: "
+        << managers.size() << endl;
+
+    if (managers.empty())
+    {
+        cout << "No managers found!" << endl;
+    }
+    else
+    {
+        cout << "\n=== ALL MANAGERS ===" << endl;
+
+        int number = 1;
+
+        for (auto it = managers.begin();
+            it != managers.end(); it++)
+        {
+            cout << number << ". "
+                << (*it)->getFullName()
+                << " - "
+                << (*it)->getWorkStatus()
+                << endl;
+
+            number++;
+        }
+    }
+
+    cout << "\nActive managers: "
+        << system.countActiveManagers() << endl;
+
+    const Manager* firstActive =
+        system.findFirstActiveManager();
+
+    if (firstActive != nullptr)
+    {
+        cout << "First active manager: "
+            << firstActive->getFullName()
+            << endl;
+    }
+    else
+    {
+        cout << "First active manager: Not found"
+            << endl;
+    }
+}
+
 void PersonnelMenu::run()
 {
     int choice = -1;
@@ -516,6 +728,29 @@ void PersonnelMenu::run()
 
             case 13:
                 searchExpertsBySpecialization();
+                break;
+
+            case 14:
+                showSortedPersonnel();
+                break;
+
+            case 15:
+                showSortedSalaries();
+                break;
+
+            case 16:
+                showSalaryStatistics();
+                break;
+            case 17:
+                showPersonnelCountStatistics();
+                break;
+
+            case 18:
+                showUniqueSalaries();
+                break;
+
+            case 19:
+                showManagerStatistics();
                 break;
 
             case 0:
