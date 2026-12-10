@@ -59,6 +59,7 @@ namespace TermProject {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colProject;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colLeader;
 	private: System::Windows::Forms::Button^ btnLoadText;
+	private: System::Windows::Forms::Button^ btnSaveText;
 	protected:
 
 	private:
@@ -82,6 +83,7 @@ namespace TermProject {
 			this->colProject = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colLeader = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->btnLoadText = (gcnew System::Windows::Forms::Button());
+			this->btnSaveText = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvPersonnel))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -162,12 +164,24 @@ namespace TermProject {
 			this->btnLoadText->UseVisualStyleBackColor = false;
 			this->btnLoadText->Click += gcnew System::EventHandler(this, &MyForm::btnLoadText_Click);
 			// 
+			// btnSaveText
+			// 
+			this->btnSaveText->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnSaveText->Location = System::Drawing::Point(220, 35);
+			this->btnSaveText->Name = L"btnSaveText";
+			this->btnSaveText->Size = System::Drawing::Size(185, 40);
+			this->btnSaveText->TabIndex = 2;
+			this->btnSaveText->Text = L"Save to text file";
+			this->btnSaveText->UseVisualStyleBackColor = false;
+			this->btnSaveText->Click += gcnew System::EventHandler(this, &MyForm::btnSaveText_Click);
+			// 
 			// MyForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
 			this->ClientSize = System::Drawing::Size(1217, 939);
+			this->Controls->Add(this->btnSaveText);
 			this->Controls->Add(this->btnLoadText);
 			this->Controls->Add(this->dgvPersonnel);
 			this->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
@@ -275,5 +289,42 @@ private: void refreshPersonnelTable()
 		}
 
 	}
+private: System::Void btnSaveText_Click(System::Object^ sender, System::EventArgs^ e) {
+	
+try
+{
+
+	if (personnelSystem->getCount() == 0)
+	{
+		MessageBox::Show(
+			"No personnel records to save!",
+			"Saving error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Warning
+		);
+
+		return;
+	}
+
+    personnelSystem->saveToTextFile("personnel.txt");
+
+    MessageBox::Show(
+        "Data saved successfully!",
+        "Personnel Management System",
+        MessageBoxButtons::OK,
+        MessageBoxIcon::Information
+    );
+}
+catch (const exception& ex)
+{
+    MessageBox::Show(
+        gcnew String(ex.what()),
+        "Saving error",
+        MessageBoxButtons::OK,
+        MessageBoxIcon::Error
+    );
+}
+
+}
 };
 }
