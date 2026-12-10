@@ -1,2 +1,2 @@
-Array elements: 1 2 3 4 5 
+Array elements: 5 4 3 2 1 
 Sum of elements: 15

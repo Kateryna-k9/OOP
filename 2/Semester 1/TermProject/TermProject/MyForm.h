@@ -1,5 +1,14 @@
 #pragma once
 
+#include "PersonnelSystem.h"
+#include "Employee.h"
+#include "Manager.h"
+#include "Expert.h"
+
+#include <exception>
+
+using namespace std;
+
 namespace TermProject {
 
 	using namespace System;
@@ -14,26 +23,43 @@ namespace TermProject {
 	/// </summary>
 	public ref class MyForm : public System::Windows::Forms::Form
 	{
+
+	private:
+		PersonnelSystem* personnelSystem;
+
 	public:
+
 		MyForm(void)
 		{
+			personnelSystem = new PersonnelSystem();
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
 		}
+
 
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
 		/// </summary>
+
 		~MyForm()
 		{
 			if (components)
 			{
 				delete components;
 			}
+
+			delete personnelSystem;
 		}
+
+	private: System::Windows::Forms::DataGridView^ dgvPersonnel;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colFullName;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colType;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colTeam;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colSalary;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colProject;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colLeader;
+	private: System::Windows::Forms::Button^ btnLoadText;
+	protected:
 
 	private:
 		/// <summary>
@@ -48,12 +74,206 @@ namespace TermProject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			this->components = gcnew System::ComponentModel::Container();
-			this->Size = System::Drawing::Size(300,300);
-			this->Text = L"MyForm";
-			this->Padding = System::Windows::Forms::Padding(0);
+			this->dgvPersonnel = (gcnew System::Windows::Forms::DataGridView());
+			this->colFullName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colType = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colTeam = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colSalary = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colProject = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colLeader = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->btnLoadText = (gcnew System::Windows::Forms::Button());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvPersonnel))->BeginInit();
+			this->SuspendLayout();
+			// 
+			// dgvPersonnel
+			// 
+			this->dgvPersonnel->AllowUserToAddRows = false;
+			this->dgvPersonnel->AllowUserToDeleteRows = false;
+			this->dgvPersonnel->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->dgvPersonnel->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->dgvPersonnel->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvPersonnel->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(6) {
+				this->colFullName,
+					this->colType, this->colTeam, this->colSalary, this->colProject, this->colLeader
+			});
+			this->dgvPersonnel->Location = System::Drawing::Point(20, 150);
+			this->dgvPersonnel->MultiSelect = false;
+			this->dgvPersonnel->Name = L"dgvPersonnel";
+			this->dgvPersonnel->ReadOnly = true;
+			this->dgvPersonnel->RowHeadersVisible = false;
+			this->dgvPersonnel->RowHeadersWidth = 51;
+			this->dgvPersonnel->RowTemplate->Height = 24;
+			this->dgvPersonnel->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvPersonnel->Size = System::Drawing::Size(1040, 400);
+			this->dgvPersonnel->TabIndex = 0;
+			// 
+			// colFullName
+			// 
+			this->colFullName->HeaderText = L"Full name";
+			this->colFullName->MinimumWidth = 6;
+			this->colFullName->Name = L"colFullName";
+			this->colFullName->ReadOnly = true;
+			// 
+			// colType
+			// 
+			this->colType->HeaderText = L"Type";
+			this->colType->MinimumWidth = 6;
+			this->colType->Name = L"colType";
+			this->colType->ReadOnly = true;
+			// 
+			// colTeam
+			// 
+			this->colTeam->HeaderText = L"Team";
+			this->colTeam->MinimumWidth = 6;
+			this->colTeam->Name = L"colTeam";
+			this->colTeam->ReadOnly = true;
+			// 
+			// colSalary
+			// 
+			this->colSalary->HeaderText = L"Salary";
+			this->colSalary->MinimumWidth = 6;
+			this->colSalary->Name = L"colSalary";
+			this->colSalary->ReadOnly = true;
+			// 
+			// colProject
+			// 
+			this->colProject->HeaderText = L"Project";
+			this->colProject->MinimumWidth = 6;
+			this->colProject->Name = L"colProject";
+			this->colProject->ReadOnly = true;
+			// 
+			// colLeader
+			// 
+			this->colLeader->HeaderText = L"Leader";
+			this->colLeader->MinimumWidth = 6;
+			this->colLeader->Name = L"colLeader";
+			this->colLeader->ReadOnly = true;
+			// 
+			// btnLoadText
+			// 
+			this->btnLoadText->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnLoadText->Location = System::Drawing::Point(20, 35);
+			this->btnLoadText->Name = L"btnLoadText";
+			this->btnLoadText->Size = System::Drawing::Size(185, 40);
+			this->btnLoadText->TabIndex = 1;
+			this->btnLoadText->Text = L"Load from text file";
+			this->btnLoadText->UseVisualStyleBackColor = false;
+			this->btnLoadText->Click += gcnew System::EventHandler(this, &MyForm::btnLoadText_Click);
+			// 
+			// MyForm
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackColor = System::Drawing::Color::WhiteSmoke;
+			this->ClientSize = System::Drawing::Size(1217, 939);
+			this->Controls->Add(this->btnLoadText);
+			this->Controls->Add(this->dgvPersonnel);
+			this->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+			this->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
+			this->MinimumSize = System::Drawing::Size(1010, 795);
+			this->Name = L"MyForm";
+			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
+			this->Text = L"Personnel Management System";
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvPersonnel))->EndInit();
+			this->ResumeLayout(false);
+
 		}
+
+
+private: void refreshPersonnelTable()
+{
+	dgvPersonnel->Rows->Clear();
+
+	for (int i = 0; i < personnelSystem->getCount(); i++)
+	{
+		const Team* record = personnelSystem->getRecord(i);
+
+		const Employee* employee =
+			dynamic_cast<const Employee*>(record);
+
+		const Manager* manager =
+			dynamic_cast<const Manager*>(record);
+
+		const Expert* expert =
+			dynamic_cast<const Expert*>(record);
+
+		String^ fullName = String::Empty;
+
+		if (employee != nullptr)
+		{
+			fullName = gcnew String(employee->getFullName());
+		}
+		else if (manager != nullptr)
+		{
+			fullName = gcnew String(manager->getFullName());
+		}
+		else if (expert != nullptr)
+		{
+			fullName = gcnew String(expert->getFullName());
+		}
+
+		int rowIndex = dgvPersonnel->Rows->Add();
+
+		DataGridViewRow^ row =
+			dgvPersonnel->Rows[rowIndex];
+
+		row->Cells["colFullName"]->Value = fullName;
+
+		row->Cells["colType"]->Value =
+			gcnew String(record->getEntityType());
+
+		row->Cells["colTeam"]->Value =
+			gcnew String(record->getName());
+
+		row->Cells["colProject"]->Value =
+			gcnew String(record->getProject());
+
+		row->Cells["colLeader"]->Value =
+			gcnew String(record->getLeader());
+
+		if (employee != nullptr)
+		{
+			row->Cells["colSalary"]->Value =
+				Convert::ToString(employee->getSalary());
+		}
+		else
+		{
+			row->Cells["colSalary"]->Value =
+				String::Empty;
+		}
+	}
+}
+
+
 #pragma endregion
-	};
+	private: System::Void btnLoadText_Click(System::Object^ sender, System::EventArgs^ e) {
+
+
+		try
+		{
+			personnelSystem->loadFromTextFile("personnel.txt");
+
+			refreshPersonnelTable();
+
+			MessageBox::Show(
+				"Data loaded successfully!",
+				"Personnel Management System",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Information
+			);
+		}
+		catch (const exception& ex)
+		{
+			MessageBox::Show(
+				gcnew String(ex.what()),
+				"Loading error",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Error
+			);
+		}
+
+	}
+};
 }
