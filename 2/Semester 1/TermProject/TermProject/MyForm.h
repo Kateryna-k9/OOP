@@ -4,7 +4,9 @@
 #include "Employee.h"
 #include "Manager.h"
 #include "Expert.h"
+#include "AddEmployeeForm.h"
 
+#include <msclr/marshal.h>
 #include <exception>
 
 using namespace std;
@@ -60,6 +62,9 @@ namespace TermProject {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colLeader;
 	private: System::Windows::Forms::Button^ btnLoadText;
 	private: System::Windows::Forms::Button^ btnSaveText;
+	private: System::Windows::Forms::Button^ btnSaveBinary;
+	private: System::Windows::Forms::Button^ btnLoadBinary;
+	private: System::Windows::Forms::Button^ btnOpenAddEmployee;
 	protected:
 
 	private:
@@ -84,6 +89,9 @@ namespace TermProject {
 			this->colLeader = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->btnLoadText = (gcnew System::Windows::Forms::Button());
 			this->btnSaveText = (gcnew System::Windows::Forms::Button());
+			this->btnSaveBinary = (gcnew System::Windows::Forms::Button());
+			this->btnLoadBinary = (gcnew System::Windows::Forms::Button());
+			this->btnOpenAddEmployee = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvPersonnel))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -175,12 +183,48 @@ namespace TermProject {
 			this->btnSaveText->UseVisualStyleBackColor = false;
 			this->btnSaveText->Click += gcnew System::EventHandler(this, &MyForm::btnSaveText_Click);
 			// 
+			// btnSaveBinary
+			// 
+			this->btnSaveBinary->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnSaveBinary->Location = System::Drawing::Point(420, 35);
+			this->btnSaveBinary->Name = L"btnSaveBinary";
+			this->btnSaveBinary->Size = System::Drawing::Size(185, 40);
+			this->btnSaveBinary->TabIndex = 3;
+			this->btnSaveBinary->Text = L"Save to binary file";
+			this->btnSaveBinary->UseVisualStyleBackColor = false;
+			this->btnSaveBinary->Click += gcnew System::EventHandler(this, &MyForm::btnSaveBinary_Click);
+			// 
+			// btnLoadBinary
+			// 
+			this->btnLoadBinary->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnLoadBinary->Location = System::Drawing::Point(620, 35);
+			this->btnLoadBinary->Name = L"btnLoadBinary";
+			this->btnLoadBinary->Size = System::Drawing::Size(185, 40);
+			this->btnLoadBinary->TabIndex = 4;
+			this->btnLoadBinary->Text = L"Load from binary file";
+			this->btnLoadBinary->UseVisualStyleBackColor = false;
+			this->btnLoadBinary->Click += gcnew System::EventHandler(this, &MyForm::btnLoadBinary_Click);
+			// 
+			// btnOpenAddEmployee
+			// 
+			this->btnOpenAddEmployee->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnOpenAddEmployee->Location = System::Drawing::Point(20, 95);
+			this->btnOpenAddEmployee->Name = L"btnOpenAddEmployee";
+			this->btnOpenAddEmployee->Size = System::Drawing::Size(185, 40);
+			this->btnOpenAddEmployee->TabIndex = 5;
+			this->btnOpenAddEmployee->Text = L"Add Employee";
+			this->btnOpenAddEmployee->UseVisualStyleBackColor = false;
+			this->btnOpenAddEmployee->Click += gcnew System::EventHandler(this, &MyForm::btnOpenAddEmployee_Click);
+			// 
 			// MyForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
 			this->ClientSize = System::Drawing::Size(1217, 939);
+			this->Controls->Add(this->btnOpenAddEmployee);
+			this->Controls->Add(this->btnLoadBinary);
+			this->Controls->Add(this->btnSaveBinary);
 			this->Controls->Add(this->btnSaveText);
 			this->Controls->Add(this->btnLoadText);
 			this->Controls->Add(this->dgvPersonnel);
@@ -324,6 +368,115 @@ catch (const exception& ex)
         MessageBoxIcon::Error
     );
 }
+
+}
+private: System::Void btnSaveBinary_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	try
+	{
+		if (personnelSystem->getCount() == 0)
+		{
+			MessageBox::Show(
+				"No personnel records to save!",
+				"Saving error",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Warning
+			);
+
+			return;
+		}
+
+		personnelSystem->saveToBinaryFile("personnel.bin");
+
+		MessageBox::Show(
+			"Binary data saved successfully!",
+			"Personnel Management System",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Information
+		);
+	}
+	catch (const exception& ex)
+	{
+		MessageBox::Show(
+			gcnew String(ex.what()),
+			"Saving error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Error
+		);
+	}
+
+}
+private: System::Void btnLoadBinary_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	try
+	{
+		personnelSystem->loadFromBinaryFile("personnel.bin");
+
+		refreshPersonnelTable();
+
+		MessageBox::Show(
+			"Binary data loaded successfully!",
+			"Personnel Management System",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Information
+		);
+	}
+	catch (const exception& ex)
+	{
+		MessageBox::Show(
+			gcnew String(ex.what()),
+			"Loading error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Error
+		);
+	}
+
+}
+private: System::Void btnOpenAddEmployee_Click(System::Object^ sender, System::EventArgs^ e) {
+
+
+	AddEmployeeForm^ form = gcnew AddEmployeeForm();
+
+	if (form->ShowDialog(this) ==
+		System::Windows::Forms::DialogResult::OK)
+	{
+		try
+		{
+			msclr::interop::marshal_context context;
+
+			Employee employee(
+				context.marshal_as<const char*>(form->GetTeamName()),
+				context.marshal_as<const char*>(form->GetProject()),
+				context.marshal_as<const char*>(form->GetLeader()),
+				context.marshal_as<const char*>(form->GetFullName()),
+				context.marshal_as<const char*>(form->GetPosition()),
+				form->GetSalary()
+			);
+
+			personnelSystem->add(employee);
+
+			refreshPersonnelTable();
+
+			MessageBox::Show(
+				"Employee added successfully!",
+				"Personnel Management System",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Information
+			);
+		}
+		catch (const exception& ex)
+		{
+			MessageBox::Show(
+				gcnew String(ex.what()),
+				"Adding error",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Error
+			);
+		}
+	}
+
+	delete form;
+
 
 }
 };
