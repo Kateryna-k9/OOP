@@ -5,6 +5,7 @@
 #include "Manager.h"
 #include "Expert.h"
 #include "AddEmployeeForm.h"
+#include "AddManagerForm.h"
 
 #include <msclr/marshal.h>
 #include <exception>
@@ -65,6 +66,8 @@ namespace TermProject {
 	private: System::Windows::Forms::Button^ btnSaveBinary;
 	private: System::Windows::Forms::Button^ btnLoadBinary;
 	private: System::Windows::Forms::Button^ btnOpenAddEmployee;
+	private: System::Windows::Forms::Button^ btnOpenAddManager;
+
 	protected:
 
 	private:
@@ -92,6 +95,7 @@ namespace TermProject {
 			this->btnSaveBinary = (gcnew System::Windows::Forms::Button());
 			this->btnLoadBinary = (gcnew System::Windows::Forms::Button());
 			this->btnOpenAddEmployee = (gcnew System::Windows::Forms::Button());
+			this->btnOpenAddManager = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvPersonnel))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -216,12 +220,24 @@ namespace TermProject {
 			this->btnOpenAddEmployee->UseVisualStyleBackColor = false;
 			this->btnOpenAddEmployee->Click += gcnew System::EventHandler(this, &MyForm::btnOpenAddEmployee_Click);
 			// 
+			// btnOpenAddManager
+			// 
+			this->btnOpenAddManager->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnOpenAddManager->Location = System::Drawing::Point(220, 95);
+			this->btnOpenAddManager->Name = L"btnOpenAddManager";
+			this->btnOpenAddManager->Size = System::Drawing::Size(185, 40);
+			this->btnOpenAddManager->TabIndex = 6;
+			this->btnOpenAddManager->Text = L"Add Manager";
+			this->btnOpenAddManager->UseVisualStyleBackColor = false;
+			this->btnOpenAddManager->Click += gcnew System::EventHandler(this, &MyForm::btnOpenAddManager_Click);
+			// 
 			// MyForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
 			this->ClientSize = System::Drawing::Size(1217, 939);
+			this->Controls->Add(this->btnOpenAddManager);
 			this->Controls->Add(this->btnOpenAddEmployee);
 			this->Controls->Add(this->btnLoadBinary);
 			this->Controls->Add(this->btnSaveBinary);
@@ -239,70 +255,72 @@ namespace TermProject {
 
 		}
 
-
-private: void refreshPersonnelTable()
-{
-	dgvPersonnel->Rows->Clear();
-
-	for (int i = 0; i < personnelSystem->getCount(); i++)
-	{
-		const Team* record = personnelSystem->getRecord(i);
-
-		const Employee* employee =
-			dynamic_cast<const Employee*>(record);
-
-		const Manager* manager =
-			dynamic_cast<const Manager*>(record);
-
-		const Expert* expert =
-			dynamic_cast<const Expert*>(record);
-
-		String^ fullName = String::Empty;
-
-		if (employee != nullptr)
+		private: void refreshPersonnelTable()
 		{
-			fullName = gcnew String(employee->getFullName());
+			dgvPersonnel->Rows->Clear();
+
+			for (int i = 0; i < personnelSystem->getCount(); i++)
+			{
+				const Team* record = personnelSystem->getRecord(i);
+
+				const Employee* employee =
+					dynamic_cast<const Employee*>(record);
+
+				const Manager* manager =
+					dynamic_cast<const Manager*>(record);
+
+				const Expert* expert =
+					dynamic_cast<const Expert*>(record);
+
+				String^ fullName = String::Empty;
+
+				if (employee != nullptr)
+				{
+					fullName = gcnew String(employee->getFullName());
+				}
+				else if (manager != nullptr)
+				{
+					fullName = gcnew String(manager->getFullName());
+				}
+				else if (expert != nullptr)
+				{
+					fullName = gcnew String(expert->getFullName());
+				}
+
+				int rowIndex = dgvPersonnel->Rows->Add();
+
+				DataGridViewRow^ row =
+					dgvPersonnel->Rows[rowIndex];
+
+				row->Cells["colFullName"]->Value = fullName;
+
+				row->Cells["colType"]->Value =
+					gcnew String(record->getEntityType());
+
+				row->Cells["colTeam"]->Value =
+					gcnew String(record->getName());
+
+				row->Cells["colProject"]->Value =
+					gcnew String(record->getProject());
+
+				row->Cells["colLeader"]->Value =
+					gcnew String(record->getLeader());
+
+				if (employee != nullptr)
+				{
+					row->Cells["colSalary"]->Value =
+						Convert::ToString(employee->getSalary());
+				}
+				else
+				{
+					row->Cells["colSalary"]->Value =
+						String::Empty;
+				}
+			}
 		}
-		else if (manager != nullptr)
-		{
-			fullName = gcnew String(manager->getFullName());
-		}
-		else if (expert != nullptr)
-		{
-			fullName = gcnew String(expert->getFullName());
-		}
 
-		int rowIndex = dgvPersonnel->Rows->Add();
 
-		DataGridViewRow^ row =
-			dgvPersonnel->Rows[rowIndex];
 
-		row->Cells["colFullName"]->Value = fullName;
-
-		row->Cells["colType"]->Value =
-			gcnew String(record->getEntityType());
-
-		row->Cells["colTeam"]->Value =
-			gcnew String(record->getName());
-
-		row->Cells["colProject"]->Value =
-			gcnew String(record->getProject());
-
-		row->Cells["colLeader"]->Value =
-			gcnew String(record->getLeader());
-
-		if (employee != nullptr)
-		{
-			row->Cells["colSalary"]->Value =
-				Convert::ToString(employee->getSalary());
-		}
-		else
-		{
-			row->Cells["colSalary"]->Value =
-				String::Empty;
-		}
-	}
-}
 
 
 #pragma endregion
@@ -459,6 +477,53 @@ private: System::Void btnOpenAddEmployee_Click(System::Object^ sender, System::E
 
 			MessageBox::Show(
 				"Employee added successfully!",
+				"Personnel Management System",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Information
+			);
+		}
+		catch (const exception& ex)
+		{
+			MessageBox::Show(
+				gcnew String(ex.what()),
+				"Adding error",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Error
+			);
+		}
+	}
+
+	delete form;
+
+
+}
+private: System::Void btnOpenAddManager_Click(System::Object^ sender, System::EventArgs^ e) {
+
+
+	AddManagerForm^ form = gcnew AddManagerForm();
+
+	if (form->ShowDialog(this) ==
+		System::Windows::Forms::DialogResult::OK)
+	{
+		try
+		{
+			msclr::interop::marshal_context context;
+
+			Manager manager(
+				context.marshal_as<const char*>(form->GetTeamName()),
+				context.marshal_as<const char*>(form->GetProject()),
+				context.marshal_as<const char*>(form->GetLeader()),
+				context.marshal_as<const char*>(form->GetFullName()),
+				context.marshal_as<const char*>(form->GetSkills()),
+				context.marshal_as<const char*>(form->GetWorkStatus())
+			);
+
+			personnelSystem->add(manager);
+
+			refreshPersonnelTable();
+
+			MessageBox::Show(
+				"Manager added successfully!",
 				"Personnel Management System",
 				MessageBoxButtons::OK,
 				MessageBoxIcon::Information
