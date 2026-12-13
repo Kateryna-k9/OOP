@@ -6,6 +6,7 @@
 #include "Expert.h"
 #include "AddEmployeeForm.h"
 #include "AddManagerForm.h"
+#include "AddExpertForm.h"
 
 #include <msclr/marshal.h>
 #include <exception>
@@ -55,18 +56,51 @@ namespace TermProject {
 		}
 
 	private: System::Windows::Forms::DataGridView^ dgvPersonnel;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colFullName;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colType;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colTeam;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colSalary;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colProject;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colLeader;
+
+
+
+
+
+
 	private: System::Windows::Forms::Button^ btnLoadText;
 	private: System::Windows::Forms::Button^ btnSaveText;
 	private: System::Windows::Forms::Button^ btnSaveBinary;
 	private: System::Windows::Forms::Button^ btnLoadBinary;
 	private: System::Windows::Forms::Button^ btnOpenAddEmployee;
 	private: System::Windows::Forms::Button^ btnOpenAddManager;
+	private: System::Windows::Forms::Button^ btnOpenAddExpert;
+	private: System::Windows::Forms::Button^ btnDeletePersonnel;
+	private: System::Windows::Forms::Button^ btnEditPersonnel;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colFullName;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colType;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colTeam;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colProject;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colLeader;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colPosition;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colSalary;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colSkills;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colWorkStatus;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colSpecialization;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colFunctions;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	protected:
 
@@ -84,18 +118,26 @@ namespace TermProject {
 		void InitializeComponent(void)
 		{
 			this->dgvPersonnel = (gcnew System::Windows::Forms::DataGridView());
-			this->colFullName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->colType = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->colTeam = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->colSalary = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->colProject = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->colLeader = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->btnLoadText = (gcnew System::Windows::Forms::Button());
 			this->btnSaveText = (gcnew System::Windows::Forms::Button());
 			this->btnSaveBinary = (gcnew System::Windows::Forms::Button());
 			this->btnLoadBinary = (gcnew System::Windows::Forms::Button());
 			this->btnOpenAddEmployee = (gcnew System::Windows::Forms::Button());
 			this->btnOpenAddManager = (gcnew System::Windows::Forms::Button());
+			this->btnOpenAddExpert = (gcnew System::Windows::Forms::Button());
+			this->btnDeletePersonnel = (gcnew System::Windows::Forms::Button());
+			this->btnEditPersonnel = (gcnew System::Windows::Forms::Button());
+			this->colFullName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colType = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colTeam = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colProject = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colLeader = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colPosition = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colSalary = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colSkills = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colWorkStatus = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colSpecialization = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colFunctions = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvPersonnel))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -106,11 +148,11 @@ namespace TermProject {
 			this->dgvPersonnel->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
-			this->dgvPersonnel->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvPersonnel->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvPersonnel->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(6) {
+			this->dgvPersonnel->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(11) {
 				this->colFullName,
-					this->colType, this->colTeam, this->colSalary, this->colProject, this->colLeader
+					this->colType, this->colTeam, this->colProject, this->colLeader, this->colPosition, this->colSalary, this->colSkills, this->colWorkStatus,
+					this->colSpecialization, this->colFunctions
 			});
 			this->dgvPersonnel->Location = System::Drawing::Point(20, 150);
 			this->dgvPersonnel->MultiSelect = false;
@@ -120,50 +162,8 @@ namespace TermProject {
 			this->dgvPersonnel->RowHeadersWidth = 51;
 			this->dgvPersonnel->RowTemplate->Height = 24;
 			this->dgvPersonnel->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvPersonnel->Size = System::Drawing::Size(1040, 400);
+			this->dgvPersonnel->Size = System::Drawing::Size(1180, 400);
 			this->dgvPersonnel->TabIndex = 0;
-			// 
-			// colFullName
-			// 
-			this->colFullName->HeaderText = L"Full name";
-			this->colFullName->MinimumWidth = 6;
-			this->colFullName->Name = L"colFullName";
-			this->colFullName->ReadOnly = true;
-			// 
-			// colType
-			// 
-			this->colType->HeaderText = L"Type";
-			this->colType->MinimumWidth = 6;
-			this->colType->Name = L"colType";
-			this->colType->ReadOnly = true;
-			// 
-			// colTeam
-			// 
-			this->colTeam->HeaderText = L"Team";
-			this->colTeam->MinimumWidth = 6;
-			this->colTeam->Name = L"colTeam";
-			this->colTeam->ReadOnly = true;
-			// 
-			// colSalary
-			// 
-			this->colSalary->HeaderText = L"Salary";
-			this->colSalary->MinimumWidth = 6;
-			this->colSalary->Name = L"colSalary";
-			this->colSalary->ReadOnly = true;
-			// 
-			// colProject
-			// 
-			this->colProject->HeaderText = L"Project";
-			this->colProject->MinimumWidth = 6;
-			this->colProject->Name = L"colProject";
-			this->colProject->ReadOnly = true;
-			// 
-			// colLeader
-			// 
-			this->colLeader->HeaderText = L"Leader";
-			this->colLeader->MinimumWidth = 6;
-			this->colLeader->Name = L"colLeader";
-			this->colLeader->ReadOnly = true;
 			// 
 			// btnLoadText
 			// 
@@ -231,12 +231,136 @@ namespace TermProject {
 			this->btnOpenAddManager->UseVisualStyleBackColor = false;
 			this->btnOpenAddManager->Click += gcnew System::EventHandler(this, &MyForm::btnOpenAddManager_Click);
 			// 
+			// btnOpenAddExpert
+			// 
+			this->btnOpenAddExpert->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->btnOpenAddExpert->Location = System::Drawing::Point(420, 95);
+			this->btnOpenAddExpert->Name = L"btnOpenAddExpert";
+			this->btnOpenAddExpert->Size = System::Drawing::Size(185, 40);
+			this->btnOpenAddExpert->TabIndex = 7;
+			this->btnOpenAddExpert->Text = L"Add Expert";
+			this->btnOpenAddExpert->UseVisualStyleBackColor = false;
+			this->btnOpenAddExpert->Click += gcnew System::EventHandler(this, &MyForm::btnOpenAddExpert_Click);
+			// 
+			// btnDeletePersonnel
+			// 
+			this->btnDeletePersonnel->BackColor = System::Drawing::Color::LightCoral;
+			this->btnDeletePersonnel->Location = System::Drawing::Point(620, 95);
+			this->btnDeletePersonnel->Name = L"btnDeletePersonnel";
+			this->btnDeletePersonnel->Size = System::Drawing::Size(185, 40);
+			this->btnDeletePersonnel->TabIndex = 8;
+			this->btnDeletePersonnel->Text = L"Delete selected";
+			this->btnDeletePersonnel->UseVisualStyleBackColor = false;
+			this->btnDeletePersonnel->Click += gcnew System::EventHandler(this, &MyForm::btnDeletePersonnel_Click);
+			// 
+			// btnEditPersonnel
+			// 
+			this->btnEditPersonnel->BackColor = System::Drawing::Color::LightYellow;
+			this->btnEditPersonnel->Location = System::Drawing::Point(820, 95);
+			this->btnEditPersonnel->Name = L"btnEditPersonnel";
+			this->btnEditPersonnel->Size = System::Drawing::Size(185, 40);
+			this->btnEditPersonnel->TabIndex = 9;
+			this->btnEditPersonnel->Text = L"Edit selected";
+			this->btnEditPersonnel->UseVisualStyleBackColor = false;
+			this->btnEditPersonnel->Click += gcnew System::EventHandler(this, &MyForm::btnEditPersonnel_Click);
+			// 
+			// colFullName
+			// 
+			this->colFullName->HeaderText = L"Full name";
+			this->colFullName->MinimumWidth = 6;
+			this->colFullName->Name = L"colFullName";
+			this->colFullName->ReadOnly = true;
+			this->colFullName->Width = 106;
+			// 
+			// colType
+			// 
+			this->colType->HeaderText = L"Type";
+			this->colType->MinimumWidth = 6;
+			this->colType->Name = L"colType";
+			this->colType->ReadOnly = true;
+			this->colType->Width = 108;
+			// 
+			// colTeam
+			// 
+			this->colTeam->HeaderText = L"Team";
+			this->colTeam->MinimumWidth = 6;
+			this->colTeam->Name = L"colTeam";
+			this->colTeam->ReadOnly = true;
+			this->colTeam->Width = 106;
+			// 
+			// colProject
+			// 
+			this->colProject->HeaderText = L"Project";
+			this->colProject->MinimumWidth = 6;
+			this->colProject->Name = L"colProject";
+			this->colProject->ReadOnly = true;
+			this->colProject->Width = 107;
+			// 
+			// colLeader
+			// 
+			this->colLeader->HeaderText = L"Leader";
+			this->colLeader->MinimumWidth = 6;
+			this->colLeader->Name = L"colLeader";
+			this->colLeader->ReadOnly = true;
+			this->colLeader->Width = 108;
+			// 
+			// colPosition
+			// 
+			this->colPosition->HeaderText = L"Position";
+			this->colPosition->MinimumWidth = 6;
+			this->colPosition->Name = L"colPosition";
+			this->colPosition->ReadOnly = true;
+			this->colPosition->Width = 106;
+			// 
+			// colSalary
+			// 
+			this->colSalary->HeaderText = L"Salary";
+			this->colSalary->MinimumWidth = 6;
+			this->colSalary->Name = L"colSalary";
+			this->colSalary->ReadOnly = true;
+			this->colSalary->Width = 108;
+			// 
+			// colSkills
+			// 
+			this->colSkills->HeaderText = L"Skills";
+			this->colSkills->MinimumWidth = 6;
+			this->colSkills->Name = L"colSkills";
+			this->colSkills->ReadOnly = true;
+			this->colSkills->Width = 107;
+			// 
+			// colWorkStatus
+			// 
+			this->colWorkStatus->HeaderText = L"Work status";
+			this->colWorkStatus->MinimumWidth = 6;
+			this->colWorkStatus->Name = L"colWorkStatus";
+			this->colWorkStatus->ReadOnly = true;
+			this->colWorkStatus->Width = 107;
+			// 
+			// colSpecialization
+			// 
+			this->colSpecialization->HeaderText = L"Specialization";
+			this->colSpecialization->MinimumWidth = 6;
+			this->colSpecialization->Name = L"colSpecialization";
+			this->colSpecialization->ReadOnly = true;
+			this->colSpecialization->Width = 107;
+			// 
+			// colFunctions
+			// 
+			this->colFunctions->HeaderText = L"Functions";
+			this->colFunctions->MinimumWidth = 6;
+			this->colFunctions->Name = L"colFunctions";
+			this->colFunctions->ReadOnly = true;
+			this->colFunctions->Width = 107;
+			// 
 			// MyForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
-			this->ClientSize = System::Drawing::Size(1217, 939);
+			this->ClientSize = System::Drawing::Size(1227, 753);
+			this->Controls->Add(this->btnEditPersonnel);
+			this->Controls->Add(this->btnDeletePersonnel);
+			this->Controls->Add(this->btnOpenAddExpert);
 			this->Controls->Add(this->btnOpenAddManager);
 			this->Controls->Add(this->btnOpenAddEmployee);
 			this->Controls->Add(this->btnLoadBinary);
@@ -292,6 +416,9 @@ namespace TermProject {
 				DataGridViewRow^ row =
 					dgvPersonnel->Rows[rowIndex];
 
+				row->Tag = i;
+
+
 				row->Cells["colFullName"]->Value = fullName;
 
 				row->Cells["colType"]->Value =
@@ -316,6 +443,55 @@ namespace TermProject {
 					row->Cells["colSalary"]->Value =
 						String::Empty;
 				}
+
+				if (employee != nullptr)
+				{
+					row->Cells["colPosition"]->Value =
+						gcnew String(employee->getPosition());
+				}
+				else
+				{
+					row->Cells["colPosition"]->Value =
+						String::Empty;
+				}
+
+
+				if (manager != nullptr)
+				{
+					row->Cells["colSkills"]->Value =
+						gcnew String(manager->getSkills());
+
+					row->Cells["colWorkStatus"]->Value =
+						gcnew String(manager->getWorkStatus());
+				}
+				else
+				{
+					row->Cells["colSkills"]->Value =
+						String::Empty;
+
+					row->Cells["colWorkStatus"]->Value =
+						String::Empty;
+				}
+
+				if (expert != nullptr)
+				{
+					row->Cells["colSpecialization"]->Value =
+						gcnew String(expert->getSpecialization());
+
+					row->Cells["colFunctions"]->Value =
+						gcnew String(expert->getFunctions());
+				}
+				else
+				{
+					row->Cells["colSpecialization"]->Value =
+						String::Empty;
+
+					row->Cells["colFunctions"]->Value =
+						String::Empty;
+				}
+
+
+				dgvPersonnel->ClearSelection();
 			}
 		}
 
@@ -542,6 +718,318 @@ private: System::Void btnOpenAddManager_Click(System::Object^ sender, System::Ev
 
 	delete form;
 
+
+}
+private: System::Void btnOpenAddExpert_Click(System::Object^ sender, System::EventArgs^ e) {
+
+
+	AddExpertForm^ form = gcnew AddExpertForm();
+
+	if (form->ShowDialog(this) ==
+		System::Windows::Forms::DialogResult::OK)
+	{
+		try
+		{
+			msclr::interop::marshal_context context;
+
+			Expert expert(
+				context.marshal_as<const char*>(form->GetTeamName()),
+				context.marshal_as<const char*>(form->GetProject()),
+				context.marshal_as<const char*>(form->GetLeader()),
+				context.marshal_as<const char*>(form->GetFullName()),
+				context.marshal_as<const char*>(form->GetSpecialization()),
+				context.marshal_as<const char*>(form->GetFunctions())
+			);
+
+			personnelSystem->add(expert);
+
+			refreshPersonnelTable();
+
+			MessageBox::Show(
+				"Expert added successfully!",
+				"Personnel Management System",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Information
+			);
+		}
+		catch (const exception& ex)
+		{
+			MessageBox::Show(
+				gcnew String(ex.what()),
+				"Adding error",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Error
+			);
+		}
+	}
+
+	delete form;
+
+
+}
+private: System::Void btnDeletePersonnel_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	if (dgvPersonnel->SelectedRows->Count == 0)
+	{
+		MessageBox::Show(
+			"Please select a personnel record!",
+			"Delete personnel",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Warning
+		);
+
+		return;
+	}
+
+	DataGridViewRow^ selectedRow =
+		dgvPersonnel->SelectedRows[0];
+
+	if (selectedRow->Tag == nullptr)
+	{
+		MessageBox::Show(
+			"Cannot identify the selected record!",
+			"Delete error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Error
+		);
+
+		return;
+	}
+
+	String^ fullName = Convert::ToString(
+		selectedRow->Cells["colFullName"]->Value
+	);
+
+	if (MessageBox::Show(
+		String::Format("Delete record: {0}?", fullName),
+		"Confirm deletion",
+		MessageBoxButtons::YesNo,
+		MessageBoxIcon::Question
+	) != System::Windows::Forms::DialogResult::Yes)
+	{
+		return;
+	}
+
+	try
+	{
+		int index = Convert::ToInt32(selectedRow->Tag);
+
+		personnelSystem->removeRecord(index);
+
+		refreshPersonnelTable();
+
+		MessageBox::Show(
+			"Personnel record deleted successfully!",
+			"Personnel Management System",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Information
+		);
+	}
+	catch (const exception& ex)
+	{
+		MessageBox::Show(
+			gcnew String(ex.what()),
+			"Delete error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Error
+		);
+	}
+
+}
+private: System::Void btnEditPersonnel_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	if (dgvPersonnel->SelectedRows->Count == 0)
+	{
+		MessageBox::Show(
+			"Please select a personnel record!",
+			"Edit personnel",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Warning
+		);
+
+		return;
+	}
+
+	DataGridViewRow^ selectedRow =
+		dgvPersonnel->SelectedRows[0];
+
+	if (selectedRow->Tag == nullptr)
+	{
+		MessageBox::Show(
+			"Cannot identify the selected record!",
+			"Edit error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Error
+		);
+
+		return;
+	}
+
+	try
+	{
+		int index = Convert::ToInt32(selectedRow->Tag);
+
+		const Team* record = personnelSystem->getRecord(index);
+
+		const Employee* employee =
+			dynamic_cast<const Employee*>(record);
+
+
+		if (employee == nullptr)
+		{
+			const Manager* manager =
+				dynamic_cast<const Manager*>(record);
+
+
+			if (manager == nullptr)
+			{
+				const Expert* expert =
+					dynamic_cast<const Expert*>(record);
+
+				if (expert == nullptr)
+				{
+					MessageBox::Show(
+						"Unknown personnel type!",
+						"Edit error",
+						MessageBoxButtons::OK,
+						MessageBoxIcon::Error
+					);
+
+					return;
+				}
+
+				AddExpertForm^ expertForm = gcnew AddExpertForm();
+
+				expertForm->SetExpertData(
+					gcnew String(expert->getName()),
+					gcnew String(expert->getProject()),
+					gcnew String(expert->getLeader()),
+					gcnew String(expert->getFullName()),
+					gcnew String(expert->getSpecialization()),
+					gcnew String(expert->getFunctions())
+				);
+
+				if (expertForm->ShowDialog(this) ==
+					System::Windows::Forms::DialogResult::OK)
+				{
+					msclr::interop::marshal_context context;
+
+					Expert updated(
+						context.marshal_as<const char*>(expertForm->GetTeamName()),
+						context.marshal_as<const char*>(expertForm->GetProject()),
+						context.marshal_as<const char*>(expertForm->GetLeader()),
+						context.marshal_as<const char*>(expertForm->GetFullName()),
+						context.marshal_as<const char*>(expertForm->GetSpecialization()),
+						context.marshal_as<const char*>(expertForm->GetFunctions())
+					);
+
+					personnelSystem->updateRecord(index, updated);
+
+					refreshPersonnelTable();
+
+					MessageBox::Show(
+						"Expert updated successfully!",
+						"Personnel Management System",
+						MessageBoxButtons::OK,
+						MessageBoxIcon::Information
+					);
+				}
+
+				delete expertForm;
+				return;
+			}
+
+
+			AddManagerForm^ form = gcnew AddManagerForm();
+
+			form->SetManagerData(
+				gcnew String(manager->getName()),
+				gcnew String(manager->getProject()),
+				gcnew String(manager->getLeader()),
+				gcnew String(manager->getFullName()),
+				gcnew String(manager->getSkills()),
+				gcnew String(manager->getWorkStatus())
+			);
+
+			if (form->ShowDialog(this) ==
+				System::Windows::Forms::DialogResult::OK)
+			{
+				msclr::interop::marshal_context context;
+
+				Manager updated(
+					context.marshal_as<const char*>(form->GetTeamName()),
+					context.marshal_as<const char*>(form->GetProject()),
+					context.marshal_as<const char*>(form->GetLeader()),
+					context.marshal_as<const char*>(form->GetFullName()),
+					context.marshal_as<const char*>(form->GetSkills()),
+					context.marshal_as<const char*>(form->GetWorkStatus())
+				);
+
+				personnelSystem->updateRecord(index, updated);
+
+				refreshPersonnelTable();
+
+				MessageBox::Show(
+					"Manager updated successfully!",
+					"Personnel Management System",
+					MessageBoxButtons::OK,
+					MessageBoxIcon::Information
+				);
+			}
+
+			delete form;
+			return;
+		}
+
+
+		AddEmployeeForm^ form = gcnew AddEmployeeForm();
+
+		form->SetEmployeeData(
+			gcnew String(employee->getName()),
+			gcnew String(employee->getProject()),
+			gcnew String(employee->getLeader()),
+			gcnew String(employee->getFullName()),
+			gcnew String(employee->getPosition()),
+			employee->getSalary()
+		);
+
+		if (form->ShowDialog(this) ==
+			System::Windows::Forms::DialogResult::OK)
+		{
+			msclr::interop::marshal_context context;
+
+			Employee updated(
+				context.marshal_as<const char*>(form->GetTeamName()),
+				context.marshal_as<const char*>(form->GetProject()),
+				context.marshal_as<const char*>(form->GetLeader()),
+				context.marshal_as<const char*>(form->GetFullName()),
+				context.marshal_as<const char*>(form->GetPosition()),
+				form->GetSalary()
+			);
+
+			personnelSystem->updateRecord(index, updated);
+
+			refreshPersonnelTable();
+
+			MessageBox::Show(
+				"Employee updated successfully!",
+				"Personnel Management System",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Information
+			);
+		}
+
+		delete form;
+	}
+	catch (const exception& ex)
+	{
+		MessageBox::Show(
+			gcnew String(ex.what()),
+			"Edit error",
+			MessageBoxButtons::OK,
+			MessageBoxIcon::Error
+		);
+	}
 
 }
 };

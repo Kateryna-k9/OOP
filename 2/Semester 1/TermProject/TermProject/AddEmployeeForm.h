@@ -46,6 +46,26 @@ namespace TermProject {
 			return Double::Parse(txtSalary->Text);
 		}
 
+		void SetEmployeeData(
+			String^ teamName,
+			String^ project,
+			String^ leader,
+			String^ fullName,
+			String^ position,
+			double salary)
+		{
+			txtTeamName->Text = teamName;
+			txtProject->Text = project;
+			txtLeader->Text = leader;
+			txtFullName->Text = fullName;
+			txtPosition->Text = position;
+			txtSalary->Text = Convert::ToString(salary);
+
+			this->Text = "Edit Employee";
+			btnAddEmployee->Text = "Save changes";
+		}
+
+
 	public:
 		AddEmployeeForm(void)
 		{

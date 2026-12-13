@@ -46,6 +46,28 @@ namespace TermProject {
 			return cmbWorkStatus->SelectedItem->ToString();
 		}
 
+		void SetManagerData(
+			String^ teamName,
+			String^ project,
+			String^ leader,
+			String^ fullName,
+			String^ skills,
+			String^ workStatus)
+		{
+			txtTeamName->Text = teamName;
+			txtProject->Text = project;
+			txtLeader->Text = leader;
+			txtFullName->Text = fullName;
+			txtSkills->Text = skills;
+
+			cmbWorkStatus->SelectedIndex =
+				cmbWorkStatus->FindStringExact(workStatus);
+
+			this->Text = "Edit Manager";
+			btnAddManager->Text = "Save changes";
+		}
+
+
 	public:
 		AddManagerForm(void)
 		{

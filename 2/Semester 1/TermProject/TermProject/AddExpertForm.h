@@ -14,6 +14,58 @@ namespace TermProject {
 	/// </summary>
 	public ref class AddExpertForm : public System::Windows::Forms::Form
 	{
+
+	public:
+		String^ GetTeamName()
+		{
+			return txtTeamName->Text->Trim();
+		}
+
+		String^ GetProject()
+		{
+			return txtProject->Text->Trim();
+		}
+
+		String^ GetLeader()
+		{
+			return txtLeader->Text->Trim();
+		}
+
+		String^ GetFullName()
+		{
+			return txtFullName->Text->Trim();
+		}
+
+		String^ GetSpecialization()
+		{
+			return txtSpecialization->Text->Trim();
+		}
+
+		String^ GetFunctions()
+		{
+			return txtFunctions->Text->Trim();
+		}
+
+		void SetExpertData(
+			String^ teamName,
+			String^ project,
+			String^ leader,
+			String^ fullName,
+			String^ specialization,
+			String^ functions)
+		{
+			txtTeamName->Text = teamName;
+			txtProject->Text = project;
+			txtLeader->Text = leader;
+			txtFullName->Text = fullName;
+			txtSpecialization->Text = specialization;
+			txtFunctions->Text = functions;
+
+			this->Text = "Edit Expert";
+			btnAddExpert->Text = "Save changes";
+		}
+
+
 	public:
 		AddExpertForm(void)
 		{
@@ -199,6 +251,7 @@ namespace TermProject {
 			this->btnAddExpert->TabIndex = 12;
 			this->btnAddExpert->Text = L"Add Expert";
 			this->btnAddExpert->UseVisualStyleBackColor = false;
+			this->btnAddExpert->Click += gcnew System::EventHandler(this, &AddExpertForm::btnAddExpert_Click);
 			// 
 			// btnCancel
 			// 
@@ -245,5 +298,30 @@ namespace TermProject {
 
 		}
 #pragma endregion
-	};
+	private: System::Void btnAddExpert_Click(System::Object^ sender, System::EventArgs^ e) {
+
+		if (String::IsNullOrWhiteSpace(txtTeamName->Text) ||
+			String::IsNullOrWhiteSpace(txtProject->Text) ||
+			String::IsNullOrWhiteSpace(txtLeader->Text) ||
+			String::IsNullOrWhiteSpace(txtFullName->Text) ||
+			String::IsNullOrWhiteSpace(txtSpecialization->Text) ||
+			String::IsNullOrWhiteSpace(txtFunctions->Text))
+		{
+			MessageBox::Show(
+				"Please fill in all fields!",
+				"Input error",
+				MessageBoxButtons::OK,
+				MessageBoxIcon::Warning
+			);
+
+			return;
+		}
+
+		this->DialogResult =
+			System::Windows::Forms::DialogResult::OK;
+
+		this->Close();
+
+	}
+};
 }
