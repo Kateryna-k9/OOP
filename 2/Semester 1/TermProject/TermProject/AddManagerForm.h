@@ -312,5 +312,7 @@ private: System::Void btnAddManager_Click(System::Object^ sender, System::EventA
 	this->Close();
 
 }
+
+
 };
 }
