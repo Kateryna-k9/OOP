@@ -14,3 +14,18 @@ int main()
 
     return 0;
 }
+
+/*
+#include "PersonnelSystem.h"
+#include "PersonnelMenu.h"
+
+int main()
+{
+    PersonnelSystem system;
+
+    PersonnelMenu menu(system);
+    menu.run();
+
+    return 0;
+}
+*/

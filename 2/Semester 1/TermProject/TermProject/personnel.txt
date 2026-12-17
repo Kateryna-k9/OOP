@@ -1,4 +1,4 @@
-3
+9
 Employee
 Development
 Website
@@ -20,3 +20,45 @@ Shevchenko
 Bondarenko Ivan
 Databases
 Database Optimization
+Employee
+Development
+Website
+Ivanenko
+Melnyk Olena
+Programmer
+35000
+Employee
+Testing
+Mobile App
+Shevchenko
+Hnatiuk Maria
+QA Engineer
+35000
+Manager
+Development
+Website
+Ivanenko
+Sydorenko Oleg
+Team Leadership
+Active
+Manager
+Testing
+Mobile App
+Shevchenko
+Marchenko Iryna
+Project Planning
+Absent
+Expert
+Testing
+Mobile App
+Shevchenko
+Tkachenko Dmytro
+Databases
+Database Support
+Expert
+Development
+Website
+Ivanenko
+Savchenko Anna
+Cybersecurity
+Security Auditing
